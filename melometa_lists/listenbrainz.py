@@ -12,7 +12,8 @@ MONTH_ARTISTS = 60
 POPULAR_ALBUMS = 100
 TAG_SONGS = 1000
 SONGS_PER_REQUEST = 1000
-ALBUMS_PER_REQUEST = 100
+# With 100 at once and their editions included, the service often answered 502.
+ALBUMS_PER_REQUEST = 50
 
 RELEASE_KINDS = ("Album", "EP", "Single")
 
@@ -65,9 +66,7 @@ class ListenBrainz:
         """The year each album first came out, whatever edition a song was counted on."""
         years = {}
         for part in chunks(album_ids, ALBUMS_PER_REQUEST):
-            found = self._get(
-                "/metadata/release_group/", inc="release", release_group_mbids=",".join(part)
-            )
+            found = self._get("/metadata/release_group/", release_group_mbids=",".join(part))
             for album_id, details in found.items():
                 date = (details.get("release_group") or {}).get("date") or ""
                 if date[:4].isdigit():

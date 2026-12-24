@@ -1,0 +1,89 @@
+name: Daily lists
+
+on:
+  schedule:
+    # Not on the hour, when GitHub is busiest and may drop runs.
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      accept_drop:
+        description: Accept far fewer countries or far smaller files than are online now
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-lists
+
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Run the tests
+        run: python -m unittest --buffer
+
+      - name: Download the files of the rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          release="$(jq --raw-output .release melometa_lists/data/song_files.json)"
+          gh release download "$release" --dir work
+
+      - name: Fetch the lists that are online now
+        if: vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          MELOMETA_CONTACT: ${{ vars.CONTACT_URL }}
+        run: python -m melometa_lists.fetch_site "$SITE_URL"
+
+      - name: Make today's lists
+        env:
+          MELOMETA_CONTACT: ${{ vars.CONTACT_URL }}
+          ACCEPT_DROP: ${{ inputs.accept_drop && '--accept-drop' || '' }}
+        run: python -m melometa_lists.daily $ACCEPT_DROP
+
+      # Runs only when every step above succeeded, and only once publishing is switched on.
+      - name: Put the lists online
+        if: vars.PUBLISH == 'yes'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.177.0"
+          command: deploy
+
+  # GitHub stops schedules after 60 days without activity in a public repository.
+  schedule-reminder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail when the last commit is getting old
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOST_DAYS: "50"
+        run: |
+          committed="$(gh api "repos/$GITHUB_REPOSITORY/commits?per_page=1" \
+            --jq '.[0].commit.committer.date')"
+          days=$(( ($(date +%s) - $(date --date "$committed" +%s)) / 86400 ))
+          echo "The last commit is $days days old."
+          if [ "$days" -ge "$MOST_DAYS" ]; then
+            echo "::error::Push a commit soon, or GitHub stops the daily run after 60 days."
+            exit 1
+          fi

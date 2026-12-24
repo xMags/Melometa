@@ -11,9 +11,6 @@ folder of plain files that any web host for static files can serve. There is no 
 **Status: not published yet.** Putting the lists online waits for permission from the MetaBrainz
 Foundation, which runs ListenBrainz and MusicBrainz. See [Licences](#licences).
 
-The first [rebuild](#the-rebuild) is not finished either: `melometa_lists/data/song_files.json`, which the
-daily run needs, is added with it.
-
 ## The files
 
 ```

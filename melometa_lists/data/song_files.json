@@ -1,0 +1,8 @@
+{
+  "release": "songs-2026-12-15",
+  "sha256": {
+    "daily-songs.tsv.xz": "d35c5af31c4fb5ecfafb4e5721c3a0c742afb294c492d4cbf328e924d579e80e",
+    "songs.bin": "bf0cd2675ed74f7fe5255313e3b35b9c85b84ae0aa259dc6d001f7a32dc1cba6",
+    "song-years.json": "af686dd51c857f4068a3eeb5e86ee7f64d0f74d005eaa40190f27531ba5b323d"
+  }
+}

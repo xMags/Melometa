@@ -11,6 +11,9 @@ folder of plain files that any web host for static files can serve. There is no 
 **Status: not published yet.** Putting the lists online waits for permission from the MetaBrainz
 Foundation, which runs ListenBrainz and MusicBrainz. See [Licences](#licences).
 
+The first [rebuild](#the-rebuild) is not finished either: `melometa_lists/data/song_files.json`, which the
+daily run needs, is added with it.
+
 ## The files
 
 ```
@@ -41,7 +44,8 @@ in `melometa_lists/data/song_files.json`, or make them with [the rebuild](#the-r
 python -m melometa_lists.daily --songs work --out public
 ```
 
-It sends about 25 requests to ListenBrainz and 15 to 20 to Wikidata, at most one a second to each.
+It sends about 21 requests to ListenBrainz and 9 to Wikidata, at most one a second to each, and takes
+about two minutes.
 Set `MELOMETA_CONTACT` to a web page about your copy of the project. It is sent along with every
 request, because the services want to know whom to reach. The default is `https://example.com`.
 

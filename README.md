@@ -8,8 +8,8 @@ Everything is made from public data of [ListenBrainz](https://listenbrainz.org),
 [MusicBrainz](https://musicbrainz.org) and [Wikidata](https://www.wikidata.org). The result is a
 folder of plain files that any web host for static files can serve. There is no server.
 
-**Status: not published yet.** Putting the lists online waits for permission from the MetaBrainz
-Foundation, which runs ListenBrainz and MusicBrainz. See [Licences](#licences).
+The MetaBrainz Foundation, which runs ListenBrainz and MusicBrainz, has been asked whether this use
+of its data is welcome. If it is not, the lists will be taken down. See [Licences](#licences).
 
 ## The files
 
@@ -149,7 +149,7 @@ The code is under the [GNU General Public License v3.0](LICENSE). The data comes
 | [MusicBrainz supplementary data](https://musicbrainz.org/doc/MusicBrainz_Database), which includes tags and genres | Choosing the songs of each genre | CC BY-NC-SA 3.0: credit, no commercial use, same licence for works based on it |
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Which artists are in which group | CC0 |
 
-Not confirmed, and part of the question to MetaBrainz:
+Not confirmed yet:
 
 - whether the statistics export and the answers of the ListenBrainz API are under the same CC0
   licence as the data dumps; no official page found says so for either;

@@ -1,0 +1,13 @@
+[
+  { "id": "pop", "name": "Pop", "tag": "pop" },
+  { "id": "hip-hop", "name": "Hip-hop", "tag": "hip hop" },
+  { "id": "rock", "name": "Rock", "tag": "rock" },
+  { "id": "electronic", "name": "Electronic", "tag": "electronic" },
+  { "id": "rnb", "name": "R&B", "tag": "r&b" },
+  { "id": "bollywood", "name": "Bollywood", "tag": "bollywood" },
+  { "id": "k-pop", "name": "K-pop", "tag": "k-pop" },
+  { "id": "afrobeats", "name": "Afrobeats", "tag": "afrobeats" },
+  { "id": "indie", "name": "Indie", "tag": "indie" },
+  { "id": "j-pop", "name": "J-pop", "tag": "j-pop" },
+  { "id": "metal", "name": "Metal", "tag": "metal" }
+]

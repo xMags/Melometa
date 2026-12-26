@@ -53,7 +53,7 @@ def _count_archive(export: BinaryIO, mode: str) -> list[CountedSong]:
                 if member.name.endswith(STATISTICS_NAME):
                     return count_listeners(archive.extractfile(member))
     except tarfile.CompressionError as error:
-        raise ExportError("reading .zst needs Python 3.14; see the README") from error
+        raise ExportError("reading .zst needs Python 3.14; see docs/RUNNING.md") from error
     raise ExportError(f"the export holds no {STATISTICS_NAME}")
 
 

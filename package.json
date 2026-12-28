@@ -9,5 +9,10 @@
     "build": "npm run build --workspace sdk",
     "typecheck": "npm run typecheck --workspace sdk",
     "test": "npm test --workspaces --if-present"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 110
   }
 }

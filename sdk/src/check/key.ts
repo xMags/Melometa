@@ -21,7 +21,7 @@ const harmlessCalls: Record<string, Call> = {
   pages: { name: 'page', path: `/v1/albums/${UNKNOWN_ID}` },
   home: { name: 'home', path: '/v1/home' },
   moods: { name: 'moods', path: '/v1/moods' },
-  search: { name: 'search', path: '/v1/search', parameters: { q: '' } }
+  search: { name: 'search', path: '/v1/search', parameters: { q: '' } },
 }
 const emptyMatch: Call = { name: 'match', path: '/v1/match', method: 'POST', body: {} }
 
@@ -36,7 +36,7 @@ export async function checkKey(run: Run, needsKey: boolean): Promise<boolean> {
     run.findings.warn(
       SUBJECT,
       'It works without a key, so anybody who knows the address can use it.',
-      'Answer 401 to a missing or wrong key. If this is what you want, put "needsKey": false in the manifest.'
+      'Answer 401 to a missing or wrong key. If this is what you want, put "needsKey": false in the manifest.',
     )
     return true
   }
@@ -67,7 +67,7 @@ async function checkOpenAddon(run: Run, probes: Probe[]): Promise<boolean> {
 
   run.findings.mistake(SUBJECT, {
     text: `The manifest says "needsKey": false, but ${refused.title} answers 401 without a key.`,
-    fix: 'Take "needsKey" out of the manifest, or answer without a key.'
+    fix: 'Take "needsKey" out of the manifest, or answer without a key.',
   })
   return false
 }
@@ -80,7 +80,7 @@ async function checkGoodKey(run: Run): Promise<void> {
 
   run.findings.mistake(SUBJECT, {
     text: `/v1/match answers ${answer.status} to {} with the right key, where the app expects 400.`,
-    fix: 'Check the key first (401), then whether there is a "title" (400). The app tests keys that way.'
+    fix: 'Check the key first (401), then whether there is a "title" (400). The app tests keys that way.',
   })
 }
 
@@ -94,10 +94,12 @@ function describeEntry(title: string, answer: Answer | Mistake, how: string): Mi
   if (failed(answer)) return [about(`${title} ${how}`, answer)]
   if (answer.status === 401) return []
 
-  return [{
-    text: `${title} answers ${answer.status} instead of 401 ${how}.`,
-    fix: 'Look at the key before anything else in the request, and answer 401 when it is missing or wrong.'
-  }]
+  return [
+    {
+      text: `${title} answers ${answer.status} instead of 401 ${how}.`,
+      fix: 'Look at the key before anything else in the request, and answer 401 when it is missing or wrong.',
+    },
+  ]
 }
 
 async function askAll(probes: Probe[], caller: Caller) {
@@ -112,29 +114,31 @@ function letsIn(answer: Answer | Mistake): boolean {
 }
 
 function matchProbe(run: Run): Probe {
-  return { title: emptyMatch.path, ask: caller => run.ask({ ...emptyMatch, caller }) }
+  return { title: emptyMatch.path, ask: (caller) => run.ask({ ...emptyMatch, caller }) }
 }
 
 function manifestProbe(run: Run): Probe {
-  return { title: '/manifest', ask: caller => run.ask({ name: 'manifest', path: '/manifest', caller }) }
+  return { title: '/manifest', ask: (caller) => run.ask({ name: 'manifest', path: '/manifest', caller }) }
 }
 
 function otherProbe(run: Run): Probe[] {
   if (run.offers('stream')) {
-    return [{
-      title: '/v1/stream',
-      ask: caller => run.askSound({ name: 'stream', id: UNKNOWN_ID, part: EMPTY_PART, caller })
-    }]
+    return [
+      {
+        title: '/v1/stream',
+        ask: (caller) => run.askSound({ name: 'stream', id: UNKNOWN_ID, part: EMPTY_PART, caller }),
+      },
+    ]
   }
 
   const offered = Object.entries(harmlessCalls).find(([capability]) => run.offers(capability))
   if (!offered) return []
 
   const [, call] = offered
-  return [{ title: call.path.replace(UNKNOWN_ID, '{id}'), ask: caller => run.ask({ ...call, caller }) }]
+  return [{ title: call.path.replace(UNKNOWN_ID, '{id}'), ask: (caller) => run.ask({ ...call, caller }) }]
 }
 
 const noKeyGiven: Mistake = {
   text: 'The addon asks for a key, and there is none in what you gave.',
-  fix: 'Give the whole link that you would paste into the app, or add --key and the key.'
+  fix: 'Give the whole link that you would paste into the app, or add --key and the key.',
 }

@@ -66,7 +66,7 @@ export class Run {
     return this.#askFor(name, `${this.place.address}${path}${query}`, {
       ...(method && { method }),
       ...(body !== undefined && { body }),
-      ...(key && { headers: { Authorization: `Bearer ${key}` } })
+      ...(key && { headers: { Authorization: `Bearer ${key}` } }),
     })
   }
 
@@ -77,7 +77,7 @@ export class Run {
 
     return this.#askFor(name, `${this.place.address}/v1/${name}/${encodeURIComponent(id)}${query}`, {
       part,
-      ...(range && { headers: { Range: range } })
+      ...(range && { headers: { Range: range } }),
     })
   }
 
@@ -93,7 +93,7 @@ export class Run {
   #askFor(
     name: CallName,
     address: string,
-    options: Omit<RequestOptions, 'limit'>
+    options: Omit<RequestOptions, 'limit'>,
   ): Promise<Answer | Mistake> {
     return this.#parts.connection.ask(address, { ...options, limit: this.#parts.limits[name] })
   }

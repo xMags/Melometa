@@ -50,7 +50,7 @@ export function findMistakes(run: Run, answer: Answer, schema: string): Mistake[
 
   if (type !== 'application/json') return [describeWrongType(type)]
   if (value === undefined) return [notJson]
-  return run.problemsOf(value, schema).map(problem => describeProblem(problem, schema))
+  return run.problemsOf(value, schema).map((problem) => describeProblem(problem, schema))
 }
 
 export function describeStatus(status: number, sentKey: boolean): Mistake {
@@ -63,14 +63,14 @@ export function describeStatus(status: number, sentKey: boolean): Mistake {
   if (status === 404) {
     return {
       text: 'it answers 404 (not there)',
-      fix: 'Answer this call, or take its name out of "capabilities". Ids that you list must keep working.'
+      fix: 'Answer this call, or take its name out of "capabilities". Ids that you list must keep working.',
     }
   }
 
   if (status >= 500) {
     return {
       text: `it answers ${status}, which means that something broke inside the addon`,
-      fix: 'Look at what the addon itself logged for this call.'
+      fix: 'Look at what the addon itself logged for this call.',
     }
   }
 
@@ -80,13 +80,13 @@ export function describeStatus(status: number, sentKey: boolean): Mistake {
 function describeWrongType(type: string): Mistake {
   return {
     text: type ? `the answer is labelled "${type}" instead of JSON` : 'the answer has no Content-Type',
-    fix: 'Send the header "Content-Type: application/json" and a JSON answer.'
+    fix: 'Send the header "Content-Type: application/json" and a JSON answer.',
   }
 }
 
 const notJson: Mistake = {
-  text: 'the answer is labelled JSON, but it can\'t be read as JSON',
-  fix: 'Write it with your language\'s JSON function instead of putting the text together by hand.'
+  text: "the answer is labelled JSON, but it can't be read as JSON",
+  fix: "Write it with your language's JSON function instead of putting the text together by hand.",
 }
 
 function describeProblem(problem: Problem, schema: string): Mistake {

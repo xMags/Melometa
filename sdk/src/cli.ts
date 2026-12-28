@@ -27,7 +27,10 @@ async function main(words: string[]): Promise<number> {
   const command = readCommand(words)
   if (!command) return explainUse('That is not something this program knows.')
 
-  const { values, positionals: [action, link, ...others] } = command
+  const {
+    values,
+    positionals: [action, link, ...others],
+  } = command
   if (values.help) return showHelp()
   if (action === undefined) return explainUse()
   if (action !== 'check') return explainUse('The only thing it can do is "check".')
@@ -49,8 +52,8 @@ function readCommand(words: string[]) {
         key: { type: 'string' },
         query: { type: 'string' },
         json: { type: 'boolean' },
-        help: { type: 'boolean', short: 'h' }
-      }
+        help: { type: 'boolean', short: 'h' },
+      },
     })
   } catch {
     // What was typed may hold a key, so the error, which quotes it, isn't shown.

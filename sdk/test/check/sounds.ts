@@ -5,11 +5,13 @@ const AAC_FRAME_SIZE = 104
 
 /** Silent MP3 frames. Each has its number inside, so that a wrong range shows. */
 export function makeMp3(frameCount: number): Buffer {
-  return Buffer.concat(Array.from({ length: frameCount }, (_, index) => {
-    const frame = Buffer.alloc(MP3_FRAME_SIZE, index % 200)
-    frame.set(MP3_FRAME_HEADER)
-    return frame
-  }))
+  return Buffer.concat(
+    Array.from({ length: frameCount }, (_, index) => {
+      const frame = Buffer.alloc(MP3_FRAME_SIZE, index % 200)
+      frame.set(MP3_FRAME_HEADER)
+      return frame
+    }),
+  )
 }
 
 export function makeAac(frameCount: number): Buffer {

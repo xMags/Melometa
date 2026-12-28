@@ -76,9 +76,9 @@ export class Connection {
       headers: {
         'User-Agent': USER_AGENT,
         ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        ...headers
+        ...headers,
       },
-      ...(body !== undefined && { body: JSON.stringify(body) })
+      ...(body !== undefined && { body: JSON.stringify(body) }),
     }
   }
 }
@@ -139,20 +139,20 @@ function describeRedirect(response: Response, address: string): Mistake {
 
   return {
     text: `the answer is a redirect (${response.status}) to ${place}, and the app never follows one`,
-    fix: 'Answer at this address itself, or give people the address it leads to.'
+    fix: 'Answer at this address itself, or give people the address it leads to.',
   }
 }
 
 function tooSlow({ waitMs }: Limit): Mistake {
   return {
     text: `there was no full answer within ${describeWait(waitMs)}, and the app waits no longer`,
-    fix: 'Answer sooner, for example by keeping what you looked up for the next time.'
+    fix: 'Answer sooner, for example by keeping what you looked up for the next time.',
   }
 }
 
 function tooLarge({ maxBytes }: Limit): Mistake {
   return {
     text: `the answer is larger than ${describeSize(maxBytes)}, and the app reads no more than that`,
-    fix: 'Send fewer entries.'
+    fix: 'Send fewer entries.',
   }
 }

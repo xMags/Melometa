@@ -67,14 +67,14 @@ async function checkStation(run: Run, readForMs: number): Promise<void> {
 async function checkUnknownId(run: Run): Promise<void> {
   const answer = await run.askSound({ name: 'stream', id: UNKNOWN_ID, part: STATUS_ONLY })
   if (!failed(answer) && answer.status === 404) {
-    return run.findings.ok(SUBJECT, 'An id that doesn\'t exist is answered with 404.')
+    return run.findings.ok(SUBJECT, "An id that doesn't exist is answered with 404.")
   }
 
   const what = failed(answer) ? answer.text : `it answers ${answer.status}`
   run.findings.warn(
     SUBJECT,
     `An id that doesn't exist isn't answered with 404: ${what}.`,
-    'Answer 404 when there is no sound with that id, so that the app knows it is gone.'
+    'Answer 404 when there is no sound with that id, so that the app knows it is gone.',
   )
 }
 
@@ -122,47 +122,47 @@ function findStationMistake(start: Answer): Mistake | undefined {
   if (!STATION_FORMATS.includes(format)) {
     return {
       text: `The station is sent as ${format}, but live radio has to be MP3 or AAC.`,
-      fix: 'Pass on the MP3 or AAC stream of the station, or convert it.'
+      fix: 'Pass on the MP3 or AAC stream of the station, or convert it.',
     }
   }
 
   if (start.headers.has('content-length')) {
     return {
       text: 'The station is sent with a Content-Length, as if it had an end.',
-      fix: 'Leave that header out for live radio.'
+      fix: 'Leave that header out for live radio.',
     }
   }
 
   if (!start.ended) return undefined
   return {
     text: `The station stopped after ${start.bytes.length} bytes.`,
-    fix: 'Keep the answer open and go on sending as long as the app listens.'
+    fix: 'Keep the answer open and go on sending as long as the app listens.',
   }
 }
 
 function describeWrongType(type: string): Mistake {
   return {
     text: type ? `it is sent as "${type}", which isn't sound` : 'it is sent without a Content-Type',
-    fix: 'Send the sound itself, labelled for example audio/mpeg or audio/mp4, and 404 when there is none.'
+    fix: 'Send the sound itself, labelled for example audio/mpeg or audio/mp4, and 404 when there is none.',
   }
 }
 
 const playlistInsteadOfSound: Mistake = {
   text: 'it is a list of addresses (HLS or DASH) instead of the sound itself',
-  fix: 'Fetch the parts in the addon and send them on as one MP3 or AAC stream.'
+  fix: 'Fetch the parts in the addon and send them on as one MP3 or AAC stream.',
 }
 
 const noBytes: Mistake = {
   text: 'the answer is empty',
-  fix: 'Send the sound, or answer 404 when there is none.'
+  fix: 'Send the sound, or answer 404 when there is none.',
 }
 
 const unknownSound: Mistake = {
-  text: 'its first bytes aren\'t those of MP3, AAC, MP4, FLAC, Ogg, WebM or WAV',
-  fix: 'Open the address in a browser to see what is sent. It may be an error page or a damaged file.'
+  text: "its first bytes aren't those of MP3, AAC, MP4, FLAC, Ogg, WebM or WAV",
+  fix: 'Open the address in a browser to see what is sent. It may be an error page or a damaged file.',
 }
 
 const fragmented: Mistake = {
   text: 'the MP4 is fragmented (cut into parts with an index each), and Windows ends those at once',
-  fix: 'Write it as one piece with a single index. With ffmpeg, that is "-movflags +faststart".'
+  fix: 'Write it as one piece with a single index. With ffmpeg, that is "-movflags +faststart".',
 }

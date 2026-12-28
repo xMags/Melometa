@@ -21,11 +21,14 @@ const SHORTEST_GOOD_WORD = 4
 const pages: Page[] = [
   { kind: 'artists', title: 'artist page', path: '/v1/artists', schema: 'artist', songField: 'artistId' },
   { kind: 'albums', title: 'album page', path: '/v1/albums', schema: 'album', songField: 'albumId' },
-  { kind: 'playlists', title: 'playlist page', path: '/v1/playlists', schema: 'playlist' }
+  { kind: 'playlists', title: 'playlist page', path: '/v1/playlists', schema: 'playlist' },
 ]
 
 const podcastPage: Page = {
-  kind: 'podcasts', title: 'podcast page', path: '/v1/podcasts', schema: 'podcast'
+  kind: 'podcasts',
+  title: 'podcast page',
+  path: '/v1/podcasts',
+  schema: 'podcast',
 }
 
 /** Searches once: an addon may ask other services for every search. */
@@ -42,7 +45,7 @@ export async function checkSearch(run: Run, query: string | undefined): Promise<
     subject: SEARCH,
     title: `The search for "${words}"`,
     call: { name: 'search', path: '/v1/search', parameters: { q: words } },
-    schema: 'search'
+    schema: 'search',
   })
   if (!result) return
 
@@ -52,7 +55,7 @@ export async function checkSearch(run: Run, query: string | undefined): Promise<
     run.findings.warn(
       SEARCH,
       `Nothing was found for "${words}".`,
-      'Try again with --query and something it can find.'
+      'Try again with --query and something it can find.',
     )
   }
 
@@ -62,12 +65,14 @@ export async function checkSearch(run: Run, query: string | undefined): Promise<
 export async function checkPodcasts(run: Run): Promise<void> {
   if (!run.offers('podcasts')) return
 
-  run.found.collect(await askJson(run, {
-    subject: PODCASTS,
-    title: 'The list of podcasts',
-    call: { name: 'podcasts', path: '/v1/podcasts' },
-    schema: 'podcasts'
-  }))
+  run.found.collect(
+    await askJson(run, {
+      subject: PODCASTS,
+      title: 'The list of podcasts',
+      call: { name: 'podcasts', path: '/v1/podcasts' },
+      schema: 'podcasts',
+    }),
+  )
 }
 
 export async function checkPodcastPage(run: Run): Promise<void> {
@@ -86,17 +91,19 @@ async function checkPage(run: Run, subject: string, page: Page): Promise<void> {
   const id = run.found.firstId(kind) ?? (songField && textOf(run.found.first('songs'), songField))
   if (!id) return run.findings.skip(subject, `The ${title}: none of the ${kind} it needs was seen.`)
 
-  run.found.collect(await askJson(run, {
-    subject,
-    title: `The ${title}`,
-    call: { name: kind === 'podcasts' ? 'podcasts' : 'page', path: `${path}/${encodeURIComponent(id)}` },
-    schema
-  }))
+  run.found.collect(
+    await askJson(run, {
+      subject,
+      title: `The ${title}`,
+      call: { name: kind === 'podcasts' ? 'podcasts' : 'page', path: `${path}/${encodeURIComponent(id)}` },
+      schema,
+    }),
+  )
 }
 
 /** A word that the addon itself listed, so that the search has something to find. */
 function chooseWord(found: Found): string | undefined {
   const kinds: Kind[] = ['songs', 'artists', 'albums', 'playlists', 'podcasts']
-  const title = kinds.map(kind => titleOf(found.first(kind))).find(Boolean)
-  return title?.split(/\s+/).find(word => word.length >= SHORTEST_GOOD_WORD) ?? title
+  const title = kinds.map((kind) => titleOf(found.first(kind))).find(Boolean)
+  return title?.split(/\s+/).find((word) => word.length >= SHORTEST_GOOD_WORD) ?? title
 }

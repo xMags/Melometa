@@ -8,9 +8,24 @@ import { loadSamples, protocolText } from './sampleFiles.ts'
 
 // The JSON blocks of the protocol's text, in their order there. All of them are complete.
 const EXAMPLES_IN_TEXT = [
-  'manifest', 'match-request', 'match', 'skips', 'search', 'artist', 'album', 'podcasts',
-  'podcast', 'stations', 'home', 'moods', 'mood', 'radio-request', 'radio', 'import-request', 'lyrics',
-  'items.json#/$defs/song'
+  'manifest',
+  'match-request',
+  'match',
+  'skips',
+  'search',
+  'artist',
+  'album',
+  'podcasts',
+  'podcast',
+  'stations',
+  'home',
+  'moods',
+  'mood',
+  'radio-request',
+  'radio',
+  'import-request',
+  'lyrics',
+  'items.json#/$defs/song',
 ]
 
 const schemas = await loadSchemas()
@@ -18,8 +33,8 @@ const samples = await loadSamples()
 
 test('every schema has a sample, and every sample a schema', () => {
   const schemaNames = [...schemas.keys()]
-    .filter(fileName => fileName !== 'items.json')
-    .map(fileName => fileName.replace('.json', ''))
+    .filter((fileName) => fileName !== 'items.json')
+    .map((fileName) => fileName.replace('.json', ''))
   assert.deepEqual([...samples.keys()].sort(), schemaNames.sort())
 })
 
@@ -31,11 +46,11 @@ test('every sample fits its schema', () => {
 
 test('every field of the schemas is in a sample', () => {
   const written = JSON.stringify([...samples.values()])
-  const unused = [...schemas.values()].flatMap(listFields).filter(name => !written.includes(`"${name}":`))
+  const unused = [...schemas.values()].flatMap(listFields).filter((name) => !written.includes(`"${name}":`))
   assert.deepEqual(unused, [])
 })
 
-test('the examples in the protocol\'s text fit the schemas', async () => {
+test("the examples in the protocol's text fit the schemas", async () => {
   const text = await readFile(protocolText, 'utf8')
   const blocks = [...text.matchAll(/```json\r?\n(.*?)```/gs)]
   const examples = blocks.map(([, json = '']): unknown => JSON.parse(json))

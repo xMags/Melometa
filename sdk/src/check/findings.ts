@@ -63,10 +63,10 @@ export class Findings {
   }
 
   list(): Finding[] {
-    return this.#findings.map(finding => ({
+    return this.#findings.map((finding) => ({
       ...finding,
       text: this.clean(finding.text),
-      ...(finding.fix !== undefined && { fix: this.clean(finding.fix) })
+      ...(finding.fix !== undefined && { fix: this.clean(finding.fix) }),
     }))
   }
 

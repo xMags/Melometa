@@ -12,7 +12,7 @@ const signatures: [SoundFormat, number, string][] = [
   ['Ogg', 0, 'OggS'],
   ['WebM', 0, '\x1a\x45\xdf\xa3'],
   ['WAV', 8, 'WAVE'],
-  ['MP3', 0, 'ID3']
+  ['MP3', 0, 'ID3'],
 ]
 
 const MP3_BITRATES_VERSION_1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]
@@ -34,7 +34,7 @@ export function isFragmentedMp4(bytes: Uint8Array): boolean {
 
   return listBoxes(data, 0, data.length).some(({ type, start, end }) => {
     if (type === 'moof') return true
-    return type === 'moov' && listBoxes(data, start, end).some(child => child.type === 'mvex')
+    return type === 'moov' && listBoxes(data, start, end).some((child) => child.type === 'mvex')
   })
 }
 

@@ -7,7 +7,7 @@ const styles = { ok: 'green', warning: 'yellow', wrong: 'red', 'not checked': 'g
 /** The report as text for a terminal, grouped by subject. */
 export function formatReport(report: Report, useColors: boolean): string {
   const subjects = new Set(report.findings.map(({ subject }) => subject))
-  const groups = [...subjects].map(subject => formatSubject(report, subject, useColors))
+  const groups = [...subjects].map((subject) => formatSubject(report, subject, useColors))
   const title = report.name ? `${report.name}\n${report.link}` : report.link
 
   return [title, ...groups, summarize(report)].join('\n\n')
@@ -24,7 +24,7 @@ export function summarize({ count }: Report): string {
 
 function formatSubject({ findings }: Report, subject: string, useColors: boolean): string {
   const lines = findings
-    .filter(finding => finding.subject === subject)
+    .filter((finding) => finding.subject === subject)
     .flatMap(({ status, text, fix }) => {
       const line = `  ${paint(status, useColors)}${text}`
       return fix ? [line, `${' '.repeat(STATUS_WIDTH + 2)}To do: ${fix}`] : [line]

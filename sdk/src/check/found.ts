@@ -19,13 +19,19 @@ const kindOfList: Record<string, Kind> = {
   playlists: 'playlists',
   podcasts: 'podcasts',
   episodes: 'episodes',
-  stations: 'stations'
+  stations: 'stations',
 }
 
 /** What the addon listed so far. Later checks ask for these, so they need no ids of their own. */
 export class Found {
   readonly #entries: Record<Kind, Fields[]> = {
-    songs: [], albums: [], artists: [], playlists: [], podcasts: [], episodes: [], stations: []
+    songs: [],
+    albums: [],
+    artists: [],
+    playlists: [],
+    podcasts: [],
+    episodes: [],
+    stations: [],
   }
 
   collect(answer: Fields | undefined): void {
@@ -50,18 +56,18 @@ export class Found {
   }
 
   isEmpty(): boolean {
-    return Object.values(this.#entries).every(entries => entries.length === 0)
+    return Object.values(this.#entries).every((entries) => entries.length === 0)
   }
 
   pictures(): Picture[] {
     return Object.values(kindOfList)
       .filter((kind, index, kinds) => kinds.indexOf(kind) === index)
-      .flatMap(kind => this.#entries[kind].flatMap(entry => pictureOf(kind, entry)))
+      .flatMap((kind) => this.#entries[kind].flatMap((entry) => pictureOf(kind, entry)))
   }
 
   #collectLists(holder: Fields | undefined): void {
     for (const [list, kind] of Object.entries(kindOfList)) {
-      const usable = recordsOf(holder?.[list]).filter(entry => textOf(entry, 'id') && titleOf(entry))
+      const usable = recordsOf(holder?.[list]).filter((entry) => textOf(entry, 'id') && titleOf(entry))
       this.#entries[kind].push(...usable)
     }
   }

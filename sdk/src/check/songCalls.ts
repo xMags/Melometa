@@ -25,14 +25,14 @@ const songCalls: SongCall[] = [
     capability: 'radio',
     subject: 'Radio',
     title: 'Songs that go with another',
-    nothing: 'It has no songs to go with this one, and says so with 404.'
+    nothing: 'It has no songs to go with this one, and says so with 404.',
   },
   {
     capability: 'lyrics',
     subject: 'Lyrics',
     title: 'Lyrics',
-    nothing: 'It has no lyrics for this song, and says so with 404.'
-  }
+    nothing: 'It has no lyrics for this song, and says so with 404.',
+  },
 ]
 
 /** Asks for one song that the addon has not necessarily listed itself, once: matching can be hard work. */
@@ -50,18 +50,18 @@ export async function checkMatch(run: Run, query: string | undefined): Promise<v
     subject: MATCH,
     title: `The match for "${request.title}"`,
     call: { name: 'match', path: '/v1/match', method: 'POST', body: request },
-    schema: 'match'
+    schema: 'match',
   })
   if (!match) return
 
   const candidates = recordsOf(match.candidates).slice(0, CANDIDATES_READ)
   const wanted = request.title.toLowerCase()
-  const isThere = candidates.some(candidate => textOf(candidate, 'title')?.toLowerCase().includes(wanted))
+  const isThere = candidates.some((candidate) => textOf(candidate, 'title')?.toLowerCase().includes(wanted))
   if (!isThere) {
     findings.warn(
       MATCH,
       `No candidate has "${request.title}" in its title, so the app plays none of the ${candidates.length}.`,
-      'Put the song\'s own name into the title of each candidate, the most likely first.'
+      "Put the song's own name into the title of each candidate, the most likely first.",
     )
   }
 
@@ -89,7 +89,7 @@ export async function checkImport(run: Run): Promise<void> {
 
   findings.mistake(IMPORT, {
     text: `A link that no addon can read is answered with ${answer.status} instead of 400.`,
-    fix: 'Look at the link first, and answer 400 when it isn\'t one of yours.'
+    fix: "Look at the link first, and answer 400 when it isn't one of yours.",
   })
 }
 
@@ -112,9 +112,9 @@ async function checkSongCall(run: Run, call: SongCall, query: string | undefined
       name: capability,
       path: `/v1/${capability}`,
       method: 'POST',
-      body: { ...(songId && { songId }), ...details }
+      body: { ...(songId && { songId }), ...details },
     },
-    schema: capability
+    schema: capability,
   })
 }
 
@@ -146,12 +146,12 @@ async function checkSkips(run: Run): Promise<void> {
     title: 'The parts to pass over',
     nothing: 'It has nothing to pass over in this song, and says so with 404.',
     call: { name: 'skips', path: `/v1/skips/${encodeURIComponent(id)}` },
-    schema: 'skips'
+    schema: 'skips',
   })
 }
 
 /** What the app sends about a song: nothing but the details that every service understands. */
-function detailsOf(song: Fields | undefined): { title: string } & Fields | undefined {
+function detailsOf(song: Fields | undefined): ({ title: string } & Fields) | undefined {
   const title = textOf(song, 'title')
   if (!song || !title) return undefined
 
@@ -160,6 +160,6 @@ function detailsOf(song: Fields | undefined): { title: string } & Fields | undef
     title,
     ...(Array.isArray(artists) && { artists }),
     ...(typeof album === 'string' && { album }),
-    ...(typeof durationMs === 'number' && { durationMs })
+    ...(typeof durationMs === 'number' && { durationMs }),
   }
 }

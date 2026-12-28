@@ -74,7 +74,7 @@ function holdsSameBytes(sent: Uint8Array, known: Uint8Array): boolean {
 function describeNoRange(status: number, range: string): Mistake {
   return {
     text: `asked for a part (Range: ${range}), it answers ${status} instead of 206`,
-    fix: 'Send 206 with only those bytes and a Content-Range. Without it, nobody can skip through the song.'
+    fix: 'Send 206 with only those bytes and a Content-Range. Without it, nobody can skip through the song.',
   }
 }
 
@@ -84,13 +84,13 @@ function describeWrongRange(answer: Answer, range: string, end: number): Mistake
 
   return {
     text: `asked for a part (Range: ${range}), its Content-Range is ${sent ? `"${sent}"` : 'missing'}`,
-    fix: `Send "Content-Range: bytes ${start}-${end}/" followed by the size of the whole file.`
+    fix: `Send "Content-Range: bytes ${start}-${end}/" followed by the size of the whole file.`,
   }
 }
 
 function describeWrongBytes(range: string, length: number): Mistake {
   return {
     text: `asked for a part (Range: ${range}), it sends other bytes than those`,
-    fix: `Send exactly the ${length} bytes from that place in the file, the same ones every time.`
+    fix: `Send exactly the ${length} bytes from that place in the file, the same ones every time.`,
   }
 }

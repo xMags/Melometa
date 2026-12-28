@@ -10,34 +10,34 @@ export function describeConnectionError(error: unknown): Mistake {
   if (code === 'ECONNREFUSED') {
     return {
       text: 'nothing answers at this address',
-      fix: 'Start the addon, and check the address and the port (the number after the colon).'
+      fix: 'Start the addon, and check the address and the port (the number after the colon).',
     }
   }
 
   if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') {
     return {
       text: 'there is no server with this name',
-      fix: 'Check the spelling of the address and your internet connection.'
+      fix: 'Check the spelling of the address and your internet connection.',
     }
   }
 
   if (CERTIFICATE_ERROR.test(code)) {
     return {
-      text: 'the certificate, which proves that an https:// address is real, isn\'t valid',
-      fix: 'Get a certificate for this name that browsers trust, and renew it before it runs out.'
+      text: "the certificate, which proves that an https:// address is real, isn't valid",
+      fix: 'Get a certificate for this name that browsers trust, and renew it before it runs out.',
     }
   }
 
   if (HUNG_UP_ERROR.test(code)) {
     return {
       text: 'the addon hung up before its answer was complete',
-      fix: 'Look at what the addon itself logged: it may have crashed during this call.'
+      fix: 'Look at what the addon itself logged: it may have crashed during this call.',
     }
   }
 
   return {
     text: `the connection failed${code && ` (${code})`}`,
-    fix: 'Check that the address opens in a browser, and look at what the addon itself logged.'
+    fix: 'Check that the address opens in a browser, and look at what the addon itself logged.',
   }
 }
 

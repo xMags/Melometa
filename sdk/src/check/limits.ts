@@ -5,8 +5,23 @@ export interface Limit {
 }
 
 export type CallName =
-  | 'manifest' | 'home' | 'moods' | 'match' | 'prepare' | 'lyrics' | 'skips' | 'search' | 'page' | 'mood'
-  | 'podcasts' | 'stations' | 'radio' | 'import' | 'stream' | 'download' | 'picture'
+  | 'manifest'
+  | 'home'
+  | 'moods'
+  | 'match'
+  | 'prepare'
+  | 'lyrics'
+  | 'skips'
+  | 'search'
+  | 'page'
+  | 'mood'
+  | 'podcasts'
+  | 'stations'
+  | 'radio'
+  | 'import'
+  | 'stream'
+  | 'download'
+  | 'picture'
 
 export type Limits = Record<CallName, Limit>
 
@@ -34,7 +49,7 @@ export const protocolLimits: Limits = {
 
   // The protocol gives no limit for these two, so these are the checker's own patience.
   download: { waitMs: minute, maxBytes: Infinity },
-  picture: { waitMs: 10 * second, maxBytes: Infinity }
+  picture: { waitMs: 10 * second, maxBytes: Infinity },
 }
 
 export function describeWait(waitMs: number): string {

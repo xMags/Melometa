@@ -55,7 +55,7 @@ export async function checkAddon(options: CheckOptions): Promise<Report> {
     ...(name && { name: findings.clean(name) }),
     findings: list,
     count: countStatuses(list),
-    requests: connection.requests
+    requests: connection.requests,
   }
 }
 
@@ -63,7 +63,7 @@ export async function checkAddon(options: CheckOptions): Promise<Report> {
 async function checkEverything(
   options: CheckOptions,
   findings: Findings,
-  connection: Connection
+  connection: Connection,
 ): Promise<string | undefined> {
   const { link, key, query } = options
   const limits = { ...protocolLimits, ...options.limits }
@@ -89,7 +89,7 @@ async function checkEverything(
 async function checkCalls(
   run: Run,
   query: string | undefined,
-  stationListenMs = STATION_LISTEN_MS
+  stationListenMs = STATION_LISTEN_MS,
 ): Promise<void> {
   await checkHome(run)
   await checkMoods(run)

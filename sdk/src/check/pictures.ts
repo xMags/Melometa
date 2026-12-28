@@ -39,7 +39,7 @@ export async function checkArtwork(run: Run): Promise<void> {
   const misplaced = pictures.filter(({ address }) => !isWellPlaced(address, run.place.address))
   if (misplaced.length > 0) findings.mistake(ARTWORK_SUBJECT, describeMisplaced(misplaced))
 
-  const usable = pictures.filter(picture => !withKey.includes(picture) && !misplaced.includes(picture))
+  const usable = pictures.filter((picture) => !withKey.includes(picture) && !misplaced.includes(picture))
   await openSome(run, usable)
 }
 
@@ -63,9 +63,11 @@ async function openSome(run: Run, pictures: Picture[]): Promise<void> {
 function chooseVaried(pictures: Picture[]): Picture[] {
   const isFirst = (picture: Picture, sameAs: (other: Picture) => boolean) => pictures.find(sameAs) === picture
 
-  const different = pictures.filter(picture => isFirst(picture, other => other.address === picture.address))
-  const firstOfKind = different.filter(picture => isFirst(picture, other => other.kind === picture.kind))
-  const others = different.filter(picture => !firstOfKind.includes(picture))
+  const different = pictures.filter((picture) =>
+    isFirst(picture, (other) => other.address === picture.address),
+  )
+  const firstOfKind = different.filter((picture) => isFirst(picture, (other) => other.kind === picture.kind))
+  const others = different.filter((picture) => !firstOfKind.includes(picture))
   return [...firstOfKind, ...others].slice(0, MOST_ARTWORK_OPENED)
 }
 
@@ -82,7 +84,7 @@ function findPictureMistake(answer: Answer | Mistake, title: string): Mistake | 
   if (!isGood(answer)) {
     return {
       text: `${title} doesn't open without the key: the answer is ${answer.status}.`,
-      fix: 'Serve pictures without asking for a key, and check that the address is right.'
+      fix: 'Serve pictures without asking for a key, and check that the address is right.',
     }
   }
 
@@ -91,7 +93,7 @@ function findPictureMistake(answer: Answer | Mistake, title: string): Mistake | 
 
   return {
     text: `${title} isn't sent as a picture, but ${type ? `as "${type}"` : 'without a Content-Type'}.`,
-    fix: 'Send the picture with the Content-Type that fits it, such as image/png.'
+    fix: 'Send the picture with the Content-Type that fits it, such as image/png.',
   }
 }
 
@@ -100,21 +102,21 @@ function findLogoTypeMistake(answer: Answer | Mistake): Mistake | undefined {
 
   return {
     text: `The logo is "${contentType(answer)}", which the app doesn't take.`,
-    fix: 'Use a square PNG, JPEG, WebP or SVG picture of at least 256 by 256 pixels.'
+    fix: 'Use a square PNG, JPEG, WebP or SVG picture of at least 256 by 256 pixels.',
   }
 }
 
 function describeKeyInAddress(pictures: Picture[]): Mistake {
   return {
     text: `The artwork address of ${describeFirst(pictures)} has the key in it.`,
-    fix: 'Serve artwork without a key, because the app stores these addresses.'
+    fix: 'Serve artwork without a key, because the app stores these addresses.',
   }
 }
 
 function describeMisplaced(pictures: Picture[]): Mistake {
   return {
     text: `The artwork of ${describeFirst(pictures)} is neither at https:// nor on the addon's own host.`,
-    fix: 'Give full https:// addresses, or pass the pictures on through the addon.'
+    fix: 'Give full https:// addresses, or pass the pictures on through the addon.',
   }
 }
 

@@ -25,7 +25,7 @@ const SUBJECT = 'Address'
 export async function findPlace(
   link: string,
   givenKey: string | undefined,
-  tools: Tools
+  tools: Tools,
 ): Promise<Place | undefined> {
   const { findings } = tools
   if (givenKey) findings.hide(givenKey)
@@ -108,20 +108,20 @@ function refuse(findings: Findings, mistake: Mistake): undefined {
 
 const notAnAddress: Mistake = {
   text: 'This is not a full address.',
-  fix: 'Start it with https://, or with http:// for an addon on this PC or in the home network.'
+  fix: 'Start it with https://, or with http:// for an addon on this PC or in the home network.',
 }
 
 const unprotected: Mistake = {
   text: 'The app refuses http:// addresses outside the home network: anybody on the way could read the key.',
-  fix: 'Put the addon behind an https:// address. Many hosts and tunnels give you one for free.'
+  fix: 'Put the addon behind an https:// address. Many hosts and tunnels give you one for free.',
 }
 
 const unreadableKey: Mistake = {
-  text: 'The key in the link can\'t be read: a % in it isn\'t followed by two digits or letters from a to f.',
-  fix: 'Percent-encode the key when you put it into the link, for example with encodeURIComponent.'
+  text: "The key in the link can't be read: a % in it isn't followed by two digits or letters from a to f.",
+  fix: 'Percent-encode the key when you put it into the link, for example with encodeURIComponent.',
 }
 
 const unsendableKey: Mistake = {
-  text: 'The key holds spaces, accents or other characters that can\'t be sent in a header.',
-  fix: 'Use only plain letters, digits and signs such as - and _ in keys.'
+  text: "The key holds spaces, accents or other characters that can't be sent in a header.",
+  fix: 'Use only plain letters, digits and signs such as - and _ in keys.',
 }

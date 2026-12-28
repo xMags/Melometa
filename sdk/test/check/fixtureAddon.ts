@@ -39,7 +39,7 @@ const picture = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 
 const sounds: Record<string, [string, Buffer]> = {
   '/v1/stream/song-1': ['audio/mpeg', makeMp3(40)],
   '/v1/stream/episode-2': ['audio/mp4', makeMp4()],
-  '/v1/download/song-1': ['audio/wav', makeWav(3000)]
+  '/v1/download/song-1': ['audio/wav', makeWav(3000)],
 }
 const samplePaths: Record<string, string> = {
   '/v1/match': 'match',
@@ -57,7 +57,7 @@ const samplePaths: Record<string, string> = {
   '/v1/moods': 'moods',
   '/v1/moods/chill': 'mood',
   '/v1/radio': 'radio',
-  '/v1/lyrics': 'lyrics'
+  '/v1/lyrics': 'lyrics',
 }
 
 /** Starts an addon that does everything right, except for what the options change. */
@@ -74,7 +74,7 @@ export async function startAddon(test: TestContext, options: AddonOptions = {}):
     server.closeAllConnections()
   })
 
-  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
   const bound = server.address()
   if (!bound || typeof bound === 'string') throw new Error('The fixture has no port')
 
@@ -125,7 +125,7 @@ function answer(exchange: Exchange, options: AddonOptions): void {
 
   const key = readKey(exchange)
   const mayAskWithoutKey = path === '/manifest' && key === undefined
-  const accepts = options.accepts ?? (given => options.key === undefined || given === options.key)
+  const accepts = options.accepts ?? ((given) => options.key === undefined || given === options.key)
   if (!mayAskWithoutKey && !accepts(key, path)) return sendJson(exchange, {}, 401)
 
   if (own) return own(exchange)

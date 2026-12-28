@@ -19,7 +19,7 @@ export async function checkHome(run: Run): Promise<void> {
     subject: HOME,
     title: 'Home',
     call: { name: 'home', path: '/v1/home' },
-    schema: 'home'
+    schema: 'home',
   })
   if (!home) return
 
@@ -34,20 +34,22 @@ export async function checkMoods(run: Run): Promise<void> {
     subject: MOODS,
     title: 'The list of moods',
     call: { name: 'moods', path: '/v1/moods' },
-    schema: 'moods'
+    schema: 'moods',
   })
   if (!moods) return
 
   const tiles = [moods.moods, moods.genres, moods.decades].flatMap(recordsOf)
-  const id = tiles.map(tile => textOf(tile, 'id')).find(Boolean)
+  const id = tiles.map((tile) => textOf(tile, 'id')).find(Boolean)
   if (!id) return run.findings.skip(MOODS, 'What is behind a tile: there are no tiles.')
 
-  run.found.collect(await askJson(run, {
-    subject: MOODS,
-    title: 'What is behind a tile',
-    call: { name: 'mood', path: `/v1/moods/${encodeURIComponent(id)}` },
-    schema: 'mood'
-  }))
+  run.found.collect(
+    await askJson(run, {
+      subject: MOODS,
+      title: 'What is behind a tile',
+      call: { name: 'mood', path: `/v1/moods/${encodeURIComponent(id)}` },
+      schema: 'mood',
+    }),
+  )
 }
 
 export async function checkStations(run: Run): Promise<void> {
@@ -63,27 +65,27 @@ export async function checkStations(run: Run): Promise<void> {
 function askStations(
   run: Run,
   title: string,
-  parameters?: Record<string, string>
+  parameters?: Record<string, string>,
 ): Promise<Fields | undefined> {
   return askJson(run, {
     subject: STATIONS,
     title,
     call: { name: 'stations', path: '/v1/stations', ...(parameters && { parameters }) },
-    schema: 'stations'
+    schema: 'stations',
   })
 }
 
 function checkRows({ findings }: Run, rows: Fields[]): void {
-  const ownRows = rows.filter(row => row.category === undefined)
+  const ownRows = rows.filter((row) => row.category === undefined)
   const emptyRow = rows.find(isEmpty)
-  const ids = rows.map(row => textOf(row, 'id')).filter(id => id !== undefined)
+  const ids = rows.map((row) => textOf(row, 'id')).filter((id) => id !== undefined)
   const repeatedId = ids.find((id, index) => ids.indexOf(id) !== index)
 
   if (rows.length > MOST_ROWS) {
     findings.warn(
       HOME,
       `There are ${rows.length} rows, and the app shows only the first ${MOST_ROWS}.`,
-      'Put the best rows first, or send fewer.'
+      'Put the best rows first, or send fewer.',
     )
   }
 
@@ -91,7 +93,7 @@ function checkRows({ findings }: Run, rows: Fields[]): void {
     findings.warn(
       HOME,
       `${ownRows.length} rows have no "category", and the app shows at most ${MOST_OWN_ROWS} of those.`,
-      'Give a row a category when one fits, or send fewer.'
+      'Give a row a category when one fits, or send fewer.',
     )
   }
 
@@ -99,7 +101,7 @@ function checkRows({ findings }: Run, rows: Fields[]): void {
     findings.warn(
       HOME,
       `Several rows have the id "${repeatedId}".`,
-      'Give every row an id of its own, and keep it.'
+      'Give every row an id of its own, and keep it.',
     )
   }
 
@@ -107,12 +109,12 @@ function checkRows({ findings }: Run, rows: Fields[]): void {
     findings.warn(
       HOME,
       `The row "${titleOf(emptyRow) ?? ''}" is empty, and the app leaves it out.`,
-      'Send a row only when it has entries.'
+      'Send a row only when it has entries.',
     )
   }
 }
 
 function isEmpty(row: Fields): boolean {
-  const lists = ROW_LISTS.map(name => row[name]).filter(Array.isArray)
-  return lists.length > 0 && lists.every(list => list.length === 0)
+  const lists = ROW_LISTS.map((name) => row[name]).filter(Array.isArray)
+  return lists.length > 0 && lists.every((list) => list.length === 0)
 }

@@ -49,9 +49,29 @@ interface Place {
 }
 
 const KNOWN_KEYWORDS = new Set([
-  '$schema', '$id', '$ref', '$defs', 'title', 'description', 'examples', 'type', 'properties', 'required',
-  'items', 'enum', 'const', 'pattern', 'format', 'minLength', 'maxLength', 'minimum', 'maximum',
-  'exclusiveMinimum', 'minItems', 'oneOf', 'anyOf'
+  '$schema',
+  '$id',
+  '$ref',
+  '$defs',
+  'title',
+  'description',
+  'examples',
+  'type',
+  'properties',
+  'required',
+  'items',
+  'enum',
+  'const',
+  'pattern',
+  'format',
+  'minLength',
+  'maxLength',
+  'minimum',
+  'maximum',
+  'exclusiveMinimum',
+  'minItems',
+  'oneOf',
+  'anyOf',
 ])
 const MOST_PROBLEMS = 5
 
@@ -78,12 +98,12 @@ function check(value: unknown, place: Place, schemas: Schemas): Breach[] {
     ...checkSingleValue(value, schema, path),
     ...checkFields(value, place, schemas),
     ...checkEntries(value, place, schemas),
-    ...checkChoices(value, place, schemas)
+    ...checkChoices(value, place, schemas),
   ]
 }
 
 function refuseUnknownKeywords(schema: Schema): void {
-  const unknown = Object.keys(schema).find(keyword => !KNOWN_KEYWORDS.has(keyword))
+  const unknown = Object.keys(schema).find((keyword) => !KNOWN_KEYWORDS.has(keyword))
   if (unknown) throw new Error(`The schema keyword "${unknown}" is not supported`)
 }
 
@@ -109,8 +129,8 @@ function checkFields(value: unknown, place: Place, schemas: Schemas): Breach[] {
 
   const { schema, path } = place
   const missing = (schema.required ?? [])
-    .filter(name => !Object.hasOwn(value, name))
-    .map(name => ({ path, rule: `has no "${name}"` }))
+    .filter((name) => !Object.hasOwn(value, name))
+    .map((name) => ({ path, rule: `has no "${name}"` }))
 
   const wrong = Object.entries(schema.properties ?? {})
     .filter(([name]) => Object.hasOwn(value, name))
@@ -126,15 +146,17 @@ function checkEntries(value: unknown, place: Place, schemas: Schemas): Breach[] 
   const { schema, path } = place
   if (!Array.isArray(value)) return []
 
-  const tooFew = value.length < (schema.minItems ?? 0)
-    ? [{ path, rule: `must hold at least ${schema.minItems}`, found: `it holds ${value.length}` }]
-    : []
+  const tooFew =
+    value.length < (schema.minItems ?? 0)
+      ? [{ path, rule: `must hold at least ${schema.minItems}`, found: `it holds ${value.length}` }]
+      : []
 
   const entrySchema = schema.items
   if (!entrySchema) return tooFew
 
   const wrong = value.flatMap((entry, index) =>
-    check(entry, { ...place, schema: entrySchema, path: `${path}[${index}]` }, schemas))
+    check(entry, { ...place, schema: entrySchema, path: `${path}[${index}]` }, schemas),
+  )
   return [...tooFew, ...wrong]
 }
 
@@ -155,35 +177,46 @@ function checkChoices(value: unknown, place: Place, schemas: Schemas): Breach[] 
 }
 
 function describeNoChoice(choices: Schema[]): string {
-  const onlyNamesFields = choices.every(choice => choice.required)
+  const onlyNamesFields = choices.every((choice) => choice.required)
   return onlyNamesFields ? `holds none of ${listNames(choices, 'or')}` : 'has none of the forms it may have'
 }
 
 function listNames(choices: Schema[], lastWord: string): string {
-  const names = choices.map(choice => choice.required?.join(' with ') ?? choice.title ?? 'another form')
+  const names = choices.map((choice) => choice.required?.join(' with ') ?? choice.title ?? 'another form')
   return [names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(` ${lastWord} `)
 }
 
 function hasType(value: unknown, type: string): boolean {
   switch (type) {
-    case 'object': return isRecord(value)
-    case 'array': return Array.isArray(value)
-    case 'integer': return Number.isInteger(value)
+    case 'object':
+      return isRecord(value)
+    case 'array':
+      return Array.isArray(value)
+    case 'integer':
+      return Number.isInteger(value)
     case 'string':
     case 'number':
-    case 'boolean': return typeof value === type
-    default: throw new Error(`The schema type "${type}" is not supported`)
+    case 'boolean':
+      return typeof value === type
+    default:
+      throw new Error(`The schema type "${type}" is not supported`)
   }
 }
 
 function describeType(type: string): string {
   switch (type) {
-    case 'object': return 'an object with fields, as in { }'
-    case 'array': return 'a list, as in [ ]'
-    case 'integer': return 'a whole number'
-    case 'string': return 'a text'
-    case 'boolean': return 'true or false'
-    default: return `a ${type}`
+    case 'object':
+      return 'an object with fields, as in { }'
+    case 'array':
+      return 'a list, as in [ ]'
+    case 'integer':
+      return 'a whole number'
+    case 'string':
+      return 'a text'
+    case 'boolean':
+      return 'true or false'
+    default:
+      return `a ${type}`
   }
 }
 

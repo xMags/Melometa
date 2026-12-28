@@ -10,18 +10,22 @@ export function checkSingleValue(value: unknown, schema: Schema, path: string): 
   if (typeof value === 'string') rules.push(...brokenTextRules(value, schema))
   if (typeof value === 'number') rules.push(...brokenNumberRules(value, schema))
 
-  return rules.map(rule => ({ path, rule, found: describeValue(value) }))
+  return rules.map((rule) => ({ path, rule, found: describeValue(value) }))
 }
 
 export function describeKind(value: unknown): string {
-  if (value === null) return 'it is null (leave out what you don\'t know)'
+  if (value === null) return "it is null (leave out what you don't know)"
   if (Array.isArray(value)) return 'it is a list'
 
   switch (typeof value) {
-    case 'string': return 'it is a text'
-    case 'number': return Number.isInteger(value) ? 'it is a number' : `it is the number ${value}`
-    case 'boolean': return `it is ${value}`
-    default: return 'it is an object'
+    case 'string':
+      return 'it is a text'
+    case 'number':
+      return Number.isInteger(value) ? 'it is a number' : `it is the number ${value}`
+    case 'boolean':
+      return `it is ${value}`
+    default:
+      return 'it is an object'
   }
 }
 
@@ -69,9 +73,12 @@ function describePattern(schema: Schema): string {
 
 function hasFormat(text: string, format: string): boolean {
   switch (format) {
-    case 'date': return isDate(text)
-    case 'uri': return FULL_ADDRESS.test(text) && URL.canParse(text)
-    default: throw new Error(`The schema format "${format}" is not supported`)
+    case 'date':
+      return isDate(text)
+    case 'uri':
+      return FULL_ADDRESS.test(text) && URL.canParse(text)
+    default:
+      throw new Error(`The schema format "${format}" is not supported`)
   }
 }
 

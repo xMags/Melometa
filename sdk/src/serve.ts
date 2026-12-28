@@ -2,6 +2,7 @@ import { once } from 'node:events'
 import { createServer, type Server } from 'node:http'
 import { networkInterfaces } from 'node:os'
 
+import { closeDefinition } from './createAddon.ts'
 import { addonHandler } from './handler.ts'
 import type { Addon, RunningAddon, ServeOptions } from './types.ts'
 
@@ -31,7 +32,9 @@ async function start(addon: Addon, options: ServeOptions): Promise<RunningAddon>
 
   const address = `http://${reachableHost(host)}:${usedPort(server, port)}`
   const link = buildLink(publicAddress ?? address, key)
-  console.log(`${addon.name} is running. Add it in Last Music Player with this link: ${link}`)
+  console.log(
+    `${closeDefinition(addon).name} is running. Add it in Last Music Player with this link: ${link}`,
+  )
 
   return { address, link, close: () => close(server) }
 }

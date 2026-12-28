@@ -3,7 +3,14 @@ import { createServer, request, type IncomingMessage, type RequestListener } fro
 import type { AddressInfo } from 'node:net'
 import type { TestContext } from 'node:test'
 
-import { addonHandler, type Addon, type HandlerOptions } from '../src/index.ts'
+import {
+  addonHandler,
+  createAddon,
+  type Addon,
+  type AddonDefinition,
+  type AddonFunctions,
+  type HandlerOptions,
+} from '../src/index.ts'
 
 export interface Reply {
   status: number
@@ -32,12 +39,21 @@ export async function listen(test: TestContext, listener: RequestListener): Prom
   return `http://127.0.0.1:${port}`
 }
 
+/** Makes an addon the way its author would, from a list of what it can do. */
+export function makeAddon({ name, logo, ...functions }: AddonDefinition): Addon {
+  const addon = createAddon({ name, ...(logo !== undefined && { logo }) })
+  for (const [functionName, answer] of Object.entries(functions)) {
+    addon[functionName as keyof AddonFunctions](answer as never)
+  }
+  return addon
+}
+
 export function start(
   test: TestContext,
-  addon: Omit<Addon, 'name'>,
+  addon: Omit<AddonDefinition, 'name'>,
   options?: HandlerOptions,
 ): Promise<string> {
-  return listen(test, addonHandler({ name: 'Test addon', ...addon }, options))
+  return listen(test, addonHandler(makeAddon({ name: 'Test addon', ...addon }), options))
 }
 
 /** `fetch` tidies addresses and unpacks answers. This sends and shows exactly what is there. */

@@ -290,18 +290,17 @@ export interface Lyrics {
   source?: string
 }
 
-/**
- * An addon: its name, and one function for each thing it offers. Leave out the rest.
- *
- * A function may be async. Returning nothing means that there is none.
- */
-export interface Addon {
+/** What the app shows about an addon. */
+export interface AddonDetails {
   /** Shown on the addon's card. Up to 60 characters. */
   name: string
 
   /** A square PNG, JPEG, WebP or SVG picture: a file on this computer, or an address with `https://`. */
   logo?: string | URL
+}
 
+/** What an addon can answer. A function may be async. Returning nothing means that there is none. */
+export interface AddonFunctions {
   /** Finds a song that came from somewhere else. The most likely first. Needs `stream`. */
   match?(details: SongDetails & Caller): Answer<Match[]>
 
@@ -356,7 +355,15 @@ export interface Addon {
 }
 
 /** The names of the functions that an addon can have. */
-export type AddonFunction = Exclude<keyof Addon, 'name' | 'logo'>
+export type AddonFunction = keyof AddonFunctions
+
+/** Everything that was put into an addon. */
+export interface AddonDefinition extends AddonDetails, AddonFunctions {}
+
+/** An addon from `createAddon`. Each of these adds the function that answers one kind of question. */
+export type Addon = {
+  readonly [Name in keyof AddonFunctions]-?: (answer: NonNullable<AddonFunctions[Name]>) => Addon
+}
 
 /** Decides whether a key is good. */
 export type KeyCheck = (key: string) => boolean | Promise<boolean>

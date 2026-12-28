@@ -1,14 +1,23 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 
-import { addonHandler, serve, type Addon, type HandlerOptions, type ServeOptions } from '../src/index.ts'
-import { askJson, catchLog, listen, start } from './support.ts'
+import {
+  addonHandler,
+  createAddon,
+  serve,
+  type Addon,
+  type AddonDefinition,
+  type AddonFunctions,
+  type HandlerOptions,
+  type ServeOptions,
+} from '../src/index.ts'
+import { askJson, catchLog, listen, makeAddon, start } from './support.ts'
 
 const nothing = () => null
 
 test('capabilities come from the functions', async (t) => {
-  const capabilities = async (addon: Omit<Addon, 'name'>) => {
-    const manifest = await askJson(`${await start(t, addon)}/manifest`)
+  const capabilities = async (functions: AddonFunctions) => {
+    const manifest = await askJson(`${await start(t, functions)}/manifest`)
     return (manifest as { capabilities: string[] }).capabilities
   }
 
@@ -63,7 +72,6 @@ test('mistakes are named at the start', () => {
     [{ name: ' ', stream: nothing }, /needs a name/],
     [{ name: 'x'.repeat(61), stream: nothing }, /name is too long/],
     [{ name: 'Empty' }, /"Empty" doesn't offer anything yet/],
-    [{ name: 'A', stream: nothing, stations: [] }, /`stations` has to be a function/],
     [
       { name: 'A', stream: nothing, podcasts: nothing },
       /`podcasts` doesn't work alone. Add a `podcast` function/,
@@ -87,11 +95,27 @@ test('mistakes are named at the start', () => {
     ])
   }
 
-  for (const [addon, message] of mistakes) assert.throws(() => addonHandler(addon as Addon), message)
+  for (const [definition, message] of mistakes) {
+    assert.throws(() => addonHandler(makeAddon(definition as AddonDefinition)), message)
+  }
+})
+
+test('mistakes in adding a function are named where they are made', () => {
+  const addon = createAddon({ name: 'A' }).stream(nothing)
+
+  assert.throws(() => addon.stations([] as never), /`addon.stations` takes a function/)
+  assert.throws(() => addon.stream(nothing), /`addon.stream` is there twice/)
+
+  addonHandler(addon)
+  assert.throws(() => addon.stations(nothing), /`addon.stations` comes too late/)
+})
+
+test('only an addon can be served', () => {
+  assert.throws(() => addonHandler({ name: 'A', stream: nothing } as unknown as Addon), /createAddon/)
 })
 
 test('a key that is there but empty stops the start instead of letting everybody in', () => {
-  const addon: Addon = { name: 'A', stream: nothing }
+  const addon = createAddon({ name: 'A' }).stream(nothing)
   const missingSetting = { key: undefined } as unknown as HandlerOptions
 
   for (const options of [{ key: '' }, { key: ' ' }, missingSetting]) {
@@ -151,10 +175,10 @@ test('close ends what is still being sent', async (t) => {
 async function serveQuietly(
   t: TestContext,
   options: ServeOptions,
-  lyrics: NonNullable<Addon['lyrics']> = nothing,
+  lyrics: NonNullable<AddonFunctions['lyrics']> = nothing,
 ) {
   const { mock } = t.mock.method(console, 'log', () => {})
-  const running = await serve({ name: 'Kitchen radio', lyrics }, { port: 0, ...options })
+  const running = await serve(makeAddon({ name: 'Kitchen radio', lyrics }), { port: 0, ...options })
   t.after(running.close)
   mock.restore()
 
@@ -164,7 +188,7 @@ async function serveQuietly(
 /** Gives back the line that the author reads. */
 async function failToServe(t: TestContext, options: ServeOptions): Promise<string> {
   const log = catchLog(t)
-  await assert.rejects(serve({ name: 'Kitchen radio', lyrics: nothing }, options))
+  await assert.rejects(serve(makeAddon({ name: 'Kitchen radio', lyrics: nothing }), options))
 
   // The start marks the program as failed, which would count against this test too.
   assert.equal(process.exitCode, 1)

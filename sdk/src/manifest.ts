@@ -1,5 +1,5 @@
 import { CAPABILITIES, isOffered } from './capabilities.ts'
-import type { Addon } from './types.ts'
+import type { AddonDefinition } from './types.ts'
 
 const PROTOCOL_VERSION = 1
 
@@ -11,7 +11,11 @@ export interface Manifest {
   logo?: string
 }
 
-export function buildManifest(addon: Addon, needsKey: boolean, logoAddress: string | undefined): Manifest {
+export function buildManifest(
+  addon: AddonDefinition,
+  needsKey: boolean,
+  logoAddress: string | undefined,
+): Manifest {
   const offered = CAPABILITIES.filter((capability) => isOffered(addon, capability))
 
   return {

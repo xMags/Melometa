@@ -1,5 +1,5 @@
 import { CAPABILITIES, isOffered, type Capability } from './capabilities.ts'
-import type { Addon } from './types.ts'
+import type { AddonDefinition } from './types.ts'
 
 const LONGEST_NAME = 60
 
@@ -9,13 +9,13 @@ const WHAT_TO_ADD = {
 }
 
 /** Throws a plain sentence when the addon can't work the way it is written. */
-export function checkAddon(addon: Addon): void {
+export function checkAddon(addon: AddonDefinition): void {
   checkName(addon.name)
 
   const offered = CAPABILITIES.filter((capability) => isOffered(addon, capability))
   if (offered.length === 0) {
     throw new Error(
-      `"${addon.name}" doesn't offer anything yet. Add a function, such as \`stream\` or \`search\`.`,
+      `"${addon.name}" doesn't offer anything yet. Add a function, such as \`addon.search(...)\`.`,
     )
   }
 
@@ -24,7 +24,7 @@ export function checkAddon(addon: Addon): void {
 
 function checkName(name: unknown): void {
   if (typeof name !== 'string' || name.trim() === '') {
-    throw new Error("The addon needs a name. Add one, such as `name: 'Kitchen radio'`.")
+    throw new Error("The addon needs a name. Add one: `createAddon({ name: 'Kitchen radio' })`.")
   }
 
   if ([...name].length > LONGEST_NAME) {
@@ -32,15 +32,9 @@ function checkName(name: unknown): void {
   }
 }
 
-function checkCapability(addon: Addon, capability: Capability, offered: Capability[]): void {
+function checkCapability(addon: AddonDefinition, capability: Capability, offered: Capability[]): void {
   const present = capability.functions.filter((name) => addon[name] !== undefined)
   const missing = capability.functions.filter((name) => addon[name] === undefined)
-
-  for (const name of present) {
-    if (typeof addon[name] !== 'function') {
-      throw new Error(`\`${name}\` has to be a function. Write \`${name}: () => ...\` instead.`)
-    }
-  }
 
   if (missing.length > 0 && !capability.isCompleteWithOne) {
     throw new Error(`\`${present[0]}\` doesn't work alone. Add a \`${missing[0]}\` function too.`)

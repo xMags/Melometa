@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import { connect } from 'node:net'
 import { test } from 'node:test'
 
-import { AddonError, type Addon } from '../src/index.ts'
+import { AddonError, type AddonFunctions } from '../src/index.ts'
 import { ask, catchLog, createDeferred, open, start } from './support.ts'
 
 test('an AddonError is answered as it is', async (t) => {
@@ -45,7 +45,7 @@ test('any other error is logged and not told to the caller', async (t) => {
 test('an answer of the wrong kind is a mistake of the addon', async (t) => {
   const log = catchLog(t)
   const wrong: object = { stations: () => ({}), stream: () => 'https://example.com', search: () => [] }
-  const address = await start(t, wrong as Omit<Addon, 'name'>)
+  const address = await start(t, wrong as AddonFunctions)
 
   for (const path of ['stations', 'stream/1', 'search']) {
     assert.equal((await ask(`${address}/v1/${path}`)).status, 500, path)

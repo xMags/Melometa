@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
-import { serve } from 'last-music-addon'
+import { createAddon, serve } from 'last-music-addon'
 
 import { readLibrary } from './library.js'
 import { findMatches, searchLibrary } from './matching.js'
@@ -30,19 +30,20 @@ async function start() {
     return file && { file }
   }
 
-  const addon = {
+  const addon = createAddon({
     name: 'My music folder',
     logo: new URL('./logo.svg', import.meta.url),
-    match: (song) => findMatches([...library.songs.values()], song),
-    stream: sound,
-    download: sound,
-    search: ({ q }) => searchLibrary(library, q),
-    album: ({ id }) => library.albums.get(id),
-    artist: ({ id }) => library.artists.get(id),
-    home: () => [
-      { id: 'recently-added', title: 'Recently added', songs: library.newest.slice(0, RECENT_SONGS) },
-    ],
-  }
+  })
+
+  addon.match((song) => findMatches([...library.songs.values()], song))
+  addon.stream(sound)
+  addon.download(sound)
+  addon.search(({ q }) => searchLibrary(library, q))
+  addon.album(({ id }) => library.albums.get(id))
+  addon.artist(({ id }) => library.artists.get(id))
+  addon.home(() => [
+    { id: 'recently-added', title: 'Recently added', songs: library.newest.slice(0, RECENT_SONGS) },
+  ])
 
   const key = await readOrMakeKey()
 

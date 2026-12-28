@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import type { Addon } from '../src/index.ts'
+import type { AddonFunctions } from '../src/index.ts'
 import { ask, askJson, catchLog, post, start } from './support.ts'
 
 const KEY = 'kéy with / and %'
@@ -113,7 +113,7 @@ test('a function can check keys', async (t) => {
   assert.doesNotMatch(log(), /broken\/manifest/)
 })
 
-function remembersKeys(seen: (string | undefined)[]): Omit<Addon, 'name'> {
+function remembersKeys(seen: (string | undefined)[]): AddonFunctions {
   return {
     home: ({ key }) => {
       seen.push(key)

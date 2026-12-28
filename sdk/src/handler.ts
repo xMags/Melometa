@@ -3,18 +3,19 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { AddonError } from './addonError.ts'
 import { findCall, type Outcome } from './calls.ts'
 import { checkAddon } from './checkAddon.ts'
+import { closeDefinition } from './createAddon.ts'
 import { sendFile } from './file.ts'
 import { createKeyCheck, readKey } from './keys.ts'
 import { createLog, type Log } from './log.ts'
 import { loadLogo, sendLogo, type LogoFile } from './logo.ts'
 import { buildManifest, type Manifest } from './manifest.ts'
 import { relaySound } from './relay.ts'
-import type { Addon, HandlerOptions, KeyCheck, Sound } from './types.ts'
+import type { Addon, AddonDefinition, HandlerOptions, KeyCheck, Sound } from './types.ts'
 
 const LONGEST_ID = 200
 
 interface Site {
-  addon: Addon
+  addon: AddonDefinition
   manifest: Manifest
   logo: LogoFile | undefined
 
@@ -43,12 +44,14 @@ export function addonHandler(
   addon: Addon,
   options: HandlerOptions = {},
 ): (request: IncomingMessage, response: ServerResponse) => void {
-  checkAddon(addon)
+  const definition = closeDefinition(addon)
+  checkAddon(definition)
 
   const acceptsKey = createKeyCheck(options)
-  const logo = loadLogo(addon.logo)
-  const manifest = buildManifest(addon, acceptsKey !== undefined, logo?.address)
-  const site: Site = { addon, manifest, logo: logo?.file, acceptsKey, log: createLog(addon.name) }
+  const logo = loadLogo(definition.logo)
+  const manifest = buildManifest(definition, acceptsKey !== undefined, logo?.address)
+  const log = createLog(definition.name)
+  const site: Site = { addon: definition, manifest, logo: logo?.file, acceptsKey, log }
 
   return (request, response) => void answer(site, request, response)
 }

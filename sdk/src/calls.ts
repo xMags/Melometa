@@ -3,7 +3,7 @@ import type { IncomingMessage } from 'node:http'
 import { AddonError } from './addonError.ts'
 import type { Log } from './log.ts'
 import { isJsonObject, readJsonObject, type JsonObject } from './requestBody.ts'
-import type { Addon, AddonFunction, Answer, Caller, Sound, SongDetails } from './types.ts'
+import type { AddonDefinition, AddonFunction, Answer, Caller, Sound, SongDetails } from './types.ts'
 
 /** What came of a call, before it is sent. */
 export type Outcome =
@@ -26,7 +26,7 @@ export interface Call {
 
   /** The function of the addon that answers. Without it the call doesn't exist. */
   uses: AddonFunction
-  run(addon: Addon, input: CallInput): Promise<Outcome>
+  run(addon: AddonDefinition, input: CallInput): Promise<Outcome>
 }
 
 const CALLS: Call[] = [
@@ -227,7 +227,7 @@ async function sound(answer: Answer<Sound>): Promise<Outcome> {
   return place ? { kind: 'sound', sound: value } : { kind: 'none' }
 }
 
-async function prepareInBackground(addon: Addon, { id, caller, log }: CallInput): Promise<void> {
+async function prepareInBackground(addon: AddonDefinition, { id, caller, log }: CallInput): Promise<void> {
   // The caller has its answer already and hangs up, which must not stop the work.
   const signal = new AbortController().signal
 

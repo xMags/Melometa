@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import type { Addon, AddonFunction } from '../src/index.ts'
+import type { AddonFunction, AddonFunctions } from '../src/index.ts'
 import { ask, askJson, catchLog, createDeferred, post, start } from './support.ts'
 
 const song = { id: 'abc', title: 'Example Song', artists: ['Example Artist'] }
@@ -12,7 +12,7 @@ const moods = { moods: [{ id: 'chill', title: 'Chill' }] }
 const mood = { title: 'Chill', rows: [] }
 const show = { id: 'p1', title: 'Example Show', episodes: [] }
 
-const everything: Omit<Addon, 'name'> = {
+const everything: AddonFunctions = {
   match: () => [{ id: 'abc', title: 'Example Song' }],
   stream: () => null,
   prepare: () => {},

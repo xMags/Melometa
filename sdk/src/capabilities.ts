@@ -1,4 +1,4 @@
-import type { Addon, AddonFunction } from './types.ts'
+import type { AddonDefinition, AddonFunction } from './types.ts'
 
 export interface Capability {
   name: string
@@ -29,6 +29,6 @@ export const CAPABILITIES: Capability[] = [
 ]
 
 /** Also true when only one function of a pair is there. */
-export function isOffered(addon: Addon, capability: Capability): boolean {
+export function isOffered(addon: AddonDefinition, capability: Capability): boolean {
   return capability.functions.some((name) => addon[name] !== undefined)
 }

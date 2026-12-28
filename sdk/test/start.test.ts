@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test, type TestContext } from 'node:test'
 
-import { addonHandler, serve, type Addon, type ServeOptions } from '../src/index.ts'
+import { addonHandler, serve, type Addon, type HandlerOptions, type ServeOptions } from '../src/index.ts'
 import { askJson, catchLog, listen, start } from './support.ts'
 
 const nothing = () => null
@@ -88,7 +88,16 @@ test('mistakes are named at the start', () => {
   }
 
   for (const [addon, message] of mistakes) assert.throws(() => addonHandler(addon as Addon), message)
-  assert.throws(() => addonHandler({ name: 'A', stream: nothing }, { key: '' }), /key is empty/)
+})
+
+test('a key that is there but empty stops the start instead of letting everybody in', () => {
+  const addon: Addon = { name: 'A', stream: nothing }
+  const missingSetting = { key: undefined } as unknown as HandlerOptions
+
+  for (const options of [{ key: '' }, { key: ' ' }, missingSetting]) {
+    assert.throws(() => addonHandler(addon, options), /key is empty/)
+  }
+  assert.doesNotThrow(() => addonHandler(addon, {}))
 })
 
 test('serve prints a link that works', async (t) => {

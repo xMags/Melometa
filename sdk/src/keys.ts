@@ -1,13 +1,19 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
 
-import type { KeyCheck } from './types.ts'
+import type { HandlerOptions, KeyCheck } from './types.ts'
 
 const BEARER = /^bearer +(\S.*)$/i
 
-/** Turns the `key` option into one check. Undefined when the addon works without keys. */
-export function createKeyCheck(key: string | KeyCheck | undefined): KeyCheck | undefined {
-  if (key === undefined || typeof key === 'function') return key
+/**
+ * Turns the `key` option into one check. Undefined when the addon works without keys, which is only so
+ * when `key` was left out: one that was meant to come from a setting must not open the addon by missing.
+ */
+export function createKeyCheck(options: HandlerOptions): KeyCheck | undefined {
+  if (!('key' in options)) return undefined
+
+  const { key } = options
+  if (typeof key === 'function') return key
 
   if (typeof key !== 'string' || key.trim() === '') {
     throw new Error('The key is empty. Give one, or leave `key` out when everybody may use the addon.')

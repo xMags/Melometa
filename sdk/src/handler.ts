@@ -45,7 +45,7 @@ export function addonHandler(
 ): (request: IncomingMessage, response: ServerResponse) => void {
   checkAddon(addon)
 
-  const acceptsKey = createKeyCheck(options.key)
+  const acceptsKey = createKeyCheck(options)
   const logo = loadLogo(addon.logo)
   const manifest = buildManifest(addon, acceptsKey !== undefined, logo?.address)
   const site: Site = { addon, manifest, logo: logo?.file, acceptsKey, log: createLog(addon.name) }

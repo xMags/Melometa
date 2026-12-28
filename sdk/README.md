@@ -58,6 +58,7 @@ Write the ones you want and leave out the rest. The app only asks for what is th
 - Each function gets one object. What the app didn't send is `undefined` in it.
 - A function may be `async`.
 - Returning nothing means that there is none.
+- The app gets the lists as you return them, with fields it doesn't know. Leave out what is private.
 - Every function also gets `key`, the key this listener used, and `signal`, which fires when the app
   stops waiting. Hand it to `fetch`, and work that nobody needs any more stops.
 
@@ -122,7 +123,8 @@ A key for each person, checked by a function that may be `async`:
 serve(addon, { key: (key) => people.has(key) })
 ```
 
-The key is part of the link. Whoever has the link can use the addon.
+The key is part of the link. Whoever has the link can use the addon. When `key` is there but empty, for
+example because `ADDON_KEY` isn't set, the addon doesn't start.
 
 ### A server of your own
 
@@ -156,6 +158,9 @@ for addons in any language:
 ```
 npx last-music-addon check http://127.0.0.1:26900/manifest.json
 ```
+
+It tries songs that the addon lists. When yours lists none, name one that it knows:
+`--query "Example Song"`.
 
 ## License
 

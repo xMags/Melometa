@@ -69,8 +69,8 @@ The checker asks what the player would ask, and says what to change if something
 
 ## 4. Add it to the player
 
-Open **Addons** in the player, choose **Add a playback addon** and paste the link. Your stations are on
-the **Live radio** page.
+Open **Addons** in the player, choose **Add a playback addon** and paste the link. A card with the addon's
+name appears and says **Ready**. Your stations are on the **Live radio** page.
 
 The addon works as long as its program runs. After a change to `index.mjs`, stop it with `Ctrl+C` and start
 it again.
@@ -91,6 +91,9 @@ function matches(name, searched = '') {
 }
 ```
 
+Start the addon again. To see what the player gets, open `http://127.0.0.1:26900/v1/stations?q=jazz` in a
+browser.
+
 ## Where to go from here
 
 **Offer something else.** Every other kind works the same way: one function that answers one question.
@@ -104,15 +107,50 @@ function matches(name, searched = '') {
 | Any song the player knows | `match` and `stream` |
 | Lyrics | `lyrics` |
 
-The [kit's page](../sdk) lists them all, and the [protocol](../protocol) says exactly what each answer
-may hold.
-
-**Use a key.** So far anybody who reaches the addon can use it. With a key, only people with the full link
-can:
+A whole lyrics addon, for one song:
 
 ```js
-serve(addon, { key: process.env.ADDON_KEY })
+import { serve } from 'last-music-addon'
+
+const LYRICS = { 'example song': 'First line\nSecond line' }
+
+const addon = {
+  name: 'My lyrics',
+  lyrics: ({ title }) => {
+    const text = LYRICS[title.toLowerCase()]
+    return text ? { text, source: 'My lyrics' } : undefined
+  },
+}
+
+serve(addon, { port: 26901 })
 ```
+
+Each addon needs a `port` of its own, and `26900` is taken by the first one. This one lists no songs, so
+tell the checker which one to ask for:
+
+```
+npx last-music-addon check http://127.0.0.1:26901/manifest.json --query "Example Song"
+```
+
+The [kit's page](../sdk) lists every function and what it gets, and the [protocol](../protocol) says exactly
+what each answer may hold.
+
+**Use a key.** So far anybody who reaches the addon can use it. With a key, only people with the full link
+can. Give `serve` the key beside the addon:
+
+```js
+serve(addon, { port: 26901, key: process.env.ADDON_KEY })
+```
+
+This reads the key from a setting of the terminal, so it isn't in your code. Make up a long one and set it
+before you start the addon:
+
+| Terminal | Command |
+| --- | --- |
+| PowerShell on Windows | `$env:ADDON_KEY = 'a-long-secret'` |
+| macOS and Linux | `export ADDON_KEY='a-long-secret'` |
+
+The key becomes part of the link, so add the newly printed link to the player.
 
 **Use it on other devices.** The addon answers only on your own PC until you allow more. `host: '0.0.0.0'`
 opens it to your home network. From the internet it needs an address with `https://`, for example through a

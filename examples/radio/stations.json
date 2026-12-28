@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fip",
+    "name": "FIP",
+    "country": "FR",
+    "languages": ["french"],
+    "tags": ["eclectic", "jazz", "world music"],
+    "url": "https://icecast.radiofrance.fr/fip-midfi.mp3"
+  },
+  {
+    "id": "france-musique",
+    "name": "France Musique",
+    "country": "FR",
+    "languages": ["french"],
+    "tags": ["classical"],
+    "url": "https://icecast.radiofrance.fr/francemusique-midfi.mp3"
+  },
+  {
+    "id": "nrk-klassisk",
+    "name": "NRK Klassisk",
+    "country": "NO",
+    "languages": ["norwegian"],
+    "tags": ["classical"],
+    "url": "https://lyd.nrk.no/nrk_radio_klassisk_mp3_h"
+  },
+  {
+    "id": "nrk-jazz",
+    "name": "NRK Jazz",
+    "country": "NO",
+    "languages": ["norwegian"],
+    "tags": ["jazz"],
+    "url": "https://lyd.nrk.no/nrk_radio_jazz_mp3_h"
+  }
+]

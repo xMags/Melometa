@@ -27,6 +27,7 @@ serve({
 ```
 
 Start it with `node index.mjs`. It prints a link. Add that on the **Addons** page of the app.
+[Build your first addon](../docs/FIRST_ADDON.md) explains it step by step.
 
 Two larger ones to start from: [live radio](../examples/radio) and
 [your own music folder](../examples/folder).

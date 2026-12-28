@@ -24,7 +24,8 @@ Every answer is also described as a [JSON Schema](schemas), with a [sample](samp
 ## Address, key and link
 
 The address starts with `https://`, or `http://` when the addon runs on the same PC or home
-network. It may have a path. The app never follows a redirect.
+network: at a private IP address, or a name such as `localhost`, `musicbox` or `musicbox.local`. It
+may have a path. The app never follows a redirect.
 
 ### The key
 
@@ -166,7 +167,7 @@ itself offered, in a search or on Home, is streamed by its `id` without this cal
 ```
 
 A request without a title is answered with `400`. The answer lists the candidates, the
-most likely first. The app reads the first 10.
+most likely first, each with at least an `id` and a `title`. The app reads the first 10.
 
 ```json
 {
@@ -197,8 +198,8 @@ Sends the audio in a form Windows plays, such as MP3, M4A, FLAC or WebM with Opu
 M4A file must not be fragmented: Windows ends those as soon as they start. `Range`
 requests must work, or the song can't be skipped through.
 
-The app first asks for the headers only: any `2xx` means the song plays, anything else
-makes it try the next candidate.
+The app first asks for the song and hangs up when the headers are there: any `2xx` means the song
+plays, anything else makes it try the next candidate.
 
 A live station is sent without an end and without `Content-Length`, as MP3 or AAC.
 
@@ -222,7 +223,7 @@ them, and shifts the lyrics to fit.
 | Parameter | Meaning |
 | --- | --- |
 | `q` | What the listener typed |
-| `country` | Two letters, such as `in`: the listener's music region. Left out for the whole world |
+| `country` | Two small letters, such as `in`: the listener's music region. Left out for the whole world |
 
 ```json
 {
@@ -239,8 +240,8 @@ them, and shifts the lyrics to fit.
 - `songs` is required, even when it is empty. The others may be left out.
 - Every list holds the best first; the app reads 60 of each.
 - `top` names the list whose first entry is the best match of all: `songs`, `artists`,
-  `albums` or `playlists`. The app shows it large above the others. When it is left out or
-  names another list, the app shows the first song there.
+  `albums` or `playlists`. The app shows it large above the others. When it is left out, the app
+  shows the first song there.
 - Put videos in `videos`, not between the songs. The app shows them further down.
 
 ## Pages
@@ -265,7 +266,9 @@ An artist:
 }
 ```
 
-An album or a playlist, with its songs in order:
+An artist needs an `id` and a `name`. Any list may be left out.
+
+An album, with its songs in order:
 
 ```json
 {
@@ -278,8 +281,8 @@ An album or a playlist, with its songs in order:
 }
 ```
 
-The app reads the first 100 entries of each list on an artist's page, and up to 5,000 songs of
-an album or a playlist.
+A playlist looks the same, with `owner` in place of `artists` and `year`. The app reads the first
+100 entries of each list on an artist's page, and up to 5,000 songs of an album or a playlist.
 
 ## `GET /v1/podcasts`
 
@@ -316,7 +319,7 @@ listener stopped, so `Range` has to work for it too. It reads up to 1,000 episod
 ## `GET /v1/stations`
 
 Live radio, the most popular first. Takes `country` for a country's stations, or `q` to look
-for a name everywhere. The app reads the first 400.
+for a name everywhere. With neither, it is about the whole world. The app reads the first 400.
 
 ```json
 {
@@ -356,11 +359,11 @@ before, if there was one.
 ```
 
 - A row holds one list: `songs`, `albums`, `artists`, `playlists` or `countries`.
-- A row keeps its `id` from one answer to the next.
+- A row needs a `title` and an `id` that no other row has. The `id` stays the same from one answer
+  to the next.
 - `country` says whose list it is. Leave it out when it is the whole world's, and also when a
   country has no list of its own and gets the world's instead.
-- The app reads the first 20 rows and 50 entries of each. A row without a title or entries is
-  left out.
+- The app reads the first 20 rows and 50 entries of each. A row without entries is left out.
 
 `category` says what a row is. The app then shows it once, under its own title and in its usual
 place, even when several addons have it: the addon that is higher in the list fills it. A row
@@ -390,7 +393,7 @@ Tiles that lead to playlists. Takes `country`, and `language` for the titles, su
 }
 ```
 
-`GET /v1/moods/{id}` is what is behind a tile:
+Any of the three lists may be left out. `GET /v1/moods/{id}` is what is behind a tile:
 
 ```json
 { "title": "Chill", "rows": [{ "title": "Featured", "playlists": [] }] }
@@ -398,9 +401,9 @@ Tiles that lead to playlists. Takes `country`, and `language` for the titles, su
 
 ## `POST /v1/radio`
 
-Songs that go with something, best 25 to 50. The app sends one of `songId`, `artistId`,
-`albumId` and `playlistId` when it came from this addon, and the details of a song as for
-`/v1/match`.
+Songs that go with something, best 25 to 50. The app sends the details of a song as for
+`/v1/match`, or only `artists` when it is about an artist. It adds one of `songId`, `artistId`,
+`albumId` and `playlistId` when that came from this addon.
 
 ```json
 { "songId": "abc", "title": "Example Song", "artists": ["Example Artist"] }
@@ -422,13 +425,13 @@ Reads the playlist or album behind an address, to keep it in the library.
 { "url": "https://example.com/playlist/1" }
 ```
 
-The answer is the same as for a playlist's page, with up to 5,000 songs in order. Answer `400`
-when the addon can't read such links, and `404` when the list is private or gone; the app tells
-the listener which it was.
+The answer is the same as for a playlist's page, `id` included, with up to 5,000 songs in order.
+Answer `400` when the addon can't read such links, and `404` when the list is private or gone; the
+app tells the listener which it was.
 
 ## `POST /v1/lyrics`
 
-Takes the same as `/v1/match`, and `songId` when the song came from this addon.
+Takes the same as `/v1/match`, title included, and `songId` when the song came from this addon.
 
 ```json
 { "text": "First line\nSecond line", "source": "Example Lyrics" }
@@ -441,7 +444,7 @@ The app shows `source` below the text. It asks only when it found no lyrics with
 
 Everything is looked up by `id`, a text of up to 200 characters that means something only to
 this addon. It must keep working, because the app stores it with liked songs and playlists.
-Leave out what isn't known.
+It can't be `.` or `..`, which mean something else in an address. Leave out what isn't known.
 
 ```json
 {
@@ -467,8 +470,8 @@ Leave out what isn't known.
 | Station | `id`, `name` | `country`, `languages`, `tags`, `artworkUrl` |
 
 - An entry without what is required is left out.
-- `artworkUrl` must open without the key, because the app stores it. It is on the addon's
-  own host or starts with `https://`.
+- `artworkUrl` is a full address on the addon's own host, or one that starts with `https://`. It must
+  open without the key, because the app stores it.
 - `artistId` and `albumId` are what makes **Go to artist** and **Go to album** open a page.
 
 ## Errors

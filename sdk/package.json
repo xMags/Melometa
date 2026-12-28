@@ -1,0 +1,40 @@
+{
+  "name": "last-music-addon",
+  "version": "1.0.0",
+  "description": "Write addons for Last Music Player, and check them",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "last-music-addon": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xMags/Last-Music-Addons.git",
+    "directory": "sdk"
+  },
+  "scripts": {
+    "schemas": "node scripts/copySchemas.js",
+    "build": "npm run schemas && tsc --project tsconfig.build.json",
+    "typecheck": "tsc",
+    "pretest": "npm run schemas",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

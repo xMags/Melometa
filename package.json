@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "sdk",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace sdk",
+    "typecheck": "npm run typecheck --workspace sdk",
+    "test": "npm test --workspaces --if-present"
+  }
+}

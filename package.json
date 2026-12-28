@@ -1,4 +1,5 @@
 {
+  "name": "last-music-addons",
   "private": true,
   "type": "module",
   "workspaces": [

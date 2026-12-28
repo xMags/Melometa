@@ -8,9 +8,15 @@ It needs [Node.js](https://nodejs.org) 22 or newer and nothing else.
 
 ## Your first addon
 
+Download [last-music-addon-1.0.0.tgz](https://github.com/xMags/Last-Music-Addons/releases/download/kit-1.0.0/last-music-addon-1.0.0.tgz)
+into the folder of your addon and install it there:
+
 ```
-npm install last-music-addon
+npm install ./last-music-addon-1.0.0.tgz
 ```
+
+The kit comes from this repository only. It isn't on npmjs.com, so don't install a package of the same
+name from there.
 
 Save this as `index.mjs`, with the address of a station you like:
 
@@ -158,7 +164,7 @@ and asks the next addon.
 ## Check it
 
 While your addon runs, this asks it everything the app would, and says what is missing. It works
-for addons in any language:
+for addons in any language. Run it in the folder where you installed the kit:
 
 ```
 npx last-music-addon check http://127.0.0.1:26900/manifest.json

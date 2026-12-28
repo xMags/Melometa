@@ -6,6 +6,6 @@
     "start": "node index.js"
   },
   "dependencies": {
-    "last-music-addon": "^1.0.0"
+    "last-music-addon": "file:../../sdk"
   }
 }

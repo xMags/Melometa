@@ -6,15 +6,14 @@ terminal.
 
 ## 1. Make a folder for it
 
-In a terminal:
+Make an empty folder named `my-radio`. Download the [kit](../sdk) into it, which talks to the player for
+you: [last-music-addon-1.0.0.tgz](https://github.com/xMags/Last-Music-Addons/releases/download/kit-1.0.0/last-music-addon-1.0.0.tgz).
+
+Then open a terminal in that folder and install the kit:
 
 ```
-mkdir my-radio
-cd my-radio
-npm install last-music-addon
+npm install ./last-music-addon-1.0.0.tgz
 ```
-
-The last line gets the [kit](../sdk), which talks to the player for you.
 
 ## 2. Write the addon
 

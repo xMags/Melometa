@@ -7,19 +7,26 @@ and album pages, and play when a playlist from somewhere else holds a song you h
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer and this whole repository, because the example uses the
+kit in its `sdk` folder. In the top folder, run this once:
 
 ```
 npm install
-node index.js "D:/Music"
+npm run build
 ```
 
-Or set `MUSIC_FOLDER` to the folder and use `npm start`.
+Then start the addon:
 
-Inside this repository, run `npm install` and `npm run build` in the top folder once instead of
-`npm install` here.
+```
+node examples/folder/index.js "D:/Music"
+```
+
+Or set `MUSIC_FOLDER` to the folder and leave it out of the command.
 
 It prints a link. Add that on the **Addons** page of Last Music Player.
+
+To use the example on its own, copy its folder somewhere else and
+[install the kit](../../sdk#your-first-addon) in it.
 
 ## How the folder should look
 

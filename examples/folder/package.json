@@ -7,6 +7,6 @@
     "test": "node --test \"test/**/*.test.js\""
   },
   "dependencies": {
-    "last-music-addon": "^1.0.0"
+    "last-music-addon": "file:../../sdk"
   }
 }

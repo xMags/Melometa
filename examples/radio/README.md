@@ -6,17 +6,24 @@ An addon that puts stations of your choice on the **Live radio** page. It works 
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer and this whole repository, because the example uses the
+kit in its `sdk` folder. In the top folder, run this once:
 
 ```
 npm install
-npm start
+npm run build
+```
+
+Then start the addon:
+
+```
+node examples/radio/index.js
 ```
 
 It prints a link. Add that on the **Addons** page of Last Music Player.
 
-Inside this repository, run `npm install` and `npm run build` in the top folder once instead of
-`npm install` here.
+To use the example on its own, copy its folder somewhere else and
+[install the kit](../../sdk#your-first-addon) in it.
 
 ## Your own stations
 

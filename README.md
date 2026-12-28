@@ -69,12 +69,8 @@ stations are on its Live radio page.
 - **[The kit](sdk)** for JavaScript and TypeScript answers the player's calls, checks keys and sends sound,
   so you write only what your addon does.
 - **[The protocol](protocol)** is all an addon in any other language needs.
-- **The checker** acts like the player and tells you in plain words what is wrong with an addon, in any
-  language:
-
-  ```
-  npx last-music-addon check http://127.0.0.1:26900/manifest.json
-  ```
+- **[The checker](sdk#check-it)** comes with the kit. It acts like the player and tells you in plain words
+  what is wrong with an addon, in any language.
 
 ## What's in here
 

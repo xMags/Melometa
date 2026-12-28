@@ -4,7 +4,7 @@
   <h1>Melometa</h1>
 
   <p>
-    <strong>The official addon for <a href="https://github.com/xMags/Last-Music-Player">Last Music Player</a>.</strong><br>
+    <strong>An official addon for <a href="https://github.com/xMags/Last-Music-Player">Last Music Player</a>.</strong><br>
     Search and browse music from around the world, with no account and no API key.
   </p>
 
@@ -34,7 +34,7 @@ Melometa finds music, but doesn't play it. Songs play from the source you choose
 
 ```mermaid
 flowchart LR
-  data(["ListenBrainz<br>MusicBrainz<br>Wikidata"]) -- "once a day" --> lists["Daily lists<br>(this repository)"]
+  data(["ListenBrainz<br>MusicBrainz<br>Wikidata"]) -- "once a day" --> lists["Daily lists<br>(this folder)"]
   lists --> melometa["Melometa<br>in the player"]
   services(["MusicBrainz, ListenBrainz<br>Cover Art Archive<br>Wikipedia, LRCLIB"]) -- "when you search" --> melometa
 ```
@@ -43,7 +43,7 @@ flowchart LR
   show and search them on your PC. It downloads only the files that changed.
 - **For everything else,** the player asks the free services directly.
 
-This repository makes the lists. The part inside the app is in the
+This folder makes the lists. The part inside the app is in the
 [player's repository](https://github.com/xMags/Last-Music-Player/tree/main/src/core/melometa).
 
 ## Privacy
@@ -79,7 +79,7 @@ The lists are made from public data of [ListenBrainz](https://listenbrainz.org),
 [MusicBrainz](https://musicbrainz.org) and [Wikidata](https://www.wikidata.org). Melometa is not
 connected with or approved by any of them.
 
-The code is under the [GNU General Public License v3.0](LICENSE). The data comes with its own terms:
+The code is under the [GNU General Public License v3.0](../LICENSE). The data comes with its own terms:
 
 | Data | Used for | Licence |
 | - | - | - |

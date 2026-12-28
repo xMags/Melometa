@@ -8,9 +8,12 @@ permissions:
   contents: read
 
 jobs:
-  tests:
+  melometa:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: melometa
     strategy:
       matrix:
         python: ["3.12", "3.14"]

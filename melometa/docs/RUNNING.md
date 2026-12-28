@@ -2,6 +2,8 @@
 
 How to make the lists yourself, and how to put them online. To only use Melometa, you need none of this.
 
+Run every command in the folder `melometa`.
+
 ## Run it
 
 You need Python 3.12 or newer and nothing else. The tests need no network:

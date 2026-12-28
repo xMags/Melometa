@@ -47,6 +47,12 @@ export async function checkKey(run: Run, needsKey: boolean): Promise<boolean> {
     return false
   }
 
+  if (await isKeyRefused(probes)) {
+    run.findings.mistake(SUBJECT, keyRefused)
+    run.findings.skip(SUBJECT, 'Everything else: the addon needs a key that it accepts.')
+    return false
+  }
+
   report(run, strangers, 'without a key', 'A missing key is refused with 401.')
 
   const impostorProbes = run.offers('match') ? probes : [manifestProbe(run), ...probes]
@@ -70,6 +76,15 @@ async function checkOpenAddon(run: Run, probes: Probe[]): Promise<boolean> {
     fix: 'Take "needsKey" out of the manifest, or answer without a key.',
   })
   return false
+}
+
+/** Only when every call refuses it: an addon that takes it in some calls has a mistake of its own. */
+async function isKeyRefused(probes: Probe[]): Promise<boolean> {
+  for (const { ask } of probes) {
+    const answer = await ask('listener')
+    if (failed(answer) || answer.status !== 401) return false
+  }
+  return probes.length > 0
 }
 
 /** The app tests a key with an empty object: 400 says that the key is good and the request isn't. */
@@ -136,6 +151,11 @@ function otherProbe(run: Run): Probe[] {
 
   const [, call] = offered
   return [{ title: call.path.replace(UNKNOWN_ID, '{id}'), ask: (caller) => run.ask({ ...call, caller }) }]
+}
+
+const keyRefused: Mistake = {
+  text: 'The addon answers 401 to the key you gave, so it is wrong or no longer valid.',
+  fix: 'Give the link that people use now. If this is that link, look at how the addon compares keys.',
 }
 
 const noKeyGiven: Mistake = {

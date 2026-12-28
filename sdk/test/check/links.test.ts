@@ -18,10 +18,12 @@ test('plain http is only for the home network', () => {
     '192.168.1.5',
     '10.0.0.2',
     '172.16.0.1',
+    '100.64.0.1',
     '[::1]',
     '[fd00::1]',
     'nas',
     'nas.local',
+    'nas.lan',
   ]
   const far = ['example.com', '8.8.8.8', '172.32.0.1', '192.169.0.1', '[2001:db8::1]', '10.example.com']
   assert.deepEqual(
@@ -52,6 +54,18 @@ test('a wrong key and a missing key are told apart', async (test) => {
 
   const noKey = await check(addon, { link: addon.address })
   assert.deepEqual(textsOf(noKey, 'wrong'), ['The addon asks for a key, and there is none in what you gave.'])
+})
+
+test('a key that no call accepts is one mistake, and nothing else is asked', async (test) => {
+  const accepts = (key: string | undefined, path: string) => path === '/manifest' && key !== undefined
+  const report = await check(await startAddon(test, { key: KEY, accepts }))
+
+  assert.deepEqual(textsOf(report, 'wrong'), [
+    'The addon answers 401 to the key you gave, so it is wrong or no longer valid.',
+  ])
+  assert.deepEqual(textsOf(report, 'not checked'), [
+    'Everything else: the addon needs a key that it accepts.',
+  ])
 })
 
 test('nothing at the address is explained', async (test) => {

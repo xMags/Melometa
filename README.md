@@ -33,18 +33,19 @@ An addon is a small web server that answers a few questions, such as "which stat
 "play me this one". It can do one thing or many. This is a whole one:
 
 ```js
-import { serve } from 'last-music-addon'
+import { createAddon, serve } from 'last-music-addon'
 
 const STATIONS = [
   { id: 'kitchen', name: 'Kitchen FM', url: 'https://radio.example.com/kitchen.mp3' },
   { id: 'attic', name: 'Attic Radio', url: 'https://radio.example.com/attic.mp3' },
 ]
 
-serve({
-  name: 'My stations',
-  stations: () => STATIONS,
-  stream: ({ id }) => STATIONS.find((station) => station.id === id),
-})
+const addon = createAddon({ name: 'My stations' })
+
+addon.stations(() => STATIONS)
+addon.stream(({ id }) => STATIONS.find((station) => station.id === id))
+
+serve(addon)
 ```
 
 Start it with Node.js, and it prints a link. Paste that link on the player's **Addons** page, and the

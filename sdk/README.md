@@ -15,15 +15,16 @@ npm install last-music-addon
 Save this as `index.mjs`, with the address of a station you like:
 
 ```js
-import { serve } from 'last-music-addon'
+import { createAddon, serve } from 'last-music-addon'
 
 const ADDRESSES = { one: 'https://radio.example.com/one.mp3' }
 
-serve({
-  name: 'Kitchen radio',
-  stations: () => [{ id: 'one', name: 'Radio One' }],
-  stream: ({ id }) => ({ url: ADDRESSES[id] }),
-})
+const addon = createAddon({ name: 'Kitchen radio' })
+
+addon.stations(() => [{ id: 'one', name: 'Radio One' }])
+addon.stream(({ id }) => ({ url: ADDRESSES[id] }))
+
+serve(addon)
 ```
 
 Start it with `node index.mjs`. It prints a link. Add that on the **Addons** page of the app.
@@ -34,7 +35,8 @@ Two larger ones to start from: [live radio](../examples/radio) and
 
 ## Functions
 
-Write the ones you want and leave out the rest. The app only asks for what is there.
+Add the ones you want, such as `addon.search(({ q }) => ...)`, and leave out the rest. The app only asks
+for what is there. Add them all before `serve`.
 
 | Function | Gets | Returns | Needs |
 | --- | --- | --- | --- |
@@ -55,7 +57,7 @@ Write the ones you want and leave out the rest. The app only asks for what is th
 | `import` | `url` | A playlist with its `songs` | |
 | `lyrics` | A song's details, `songId` | `{ text, source }` | |
 
-- Each function gets one object. What the app didn't send is `undefined` in it.
+- Each function gets one object, and can be added once. What the app didn't send is `undefined` in it.
 - A function may be `async`.
 - Returning nothing means that there is none.
 - The app gets the lists as you return them, with fields it doesn't know. Leave out what is private.
@@ -73,11 +75,14 @@ your own. Never build a file path from it.
 `stream` and `download` say where the sound is:
 
 ```js
-stream: ({ id }) => ({ file: songs.get(id).path })
+addon.stream(({ id }) => ({ file: songs.get(id).path }))
 ```
 
 ```js
-stream: ({ id }) => ({ url: `https://music.example.com/${encodeURIComponent(id)}.mp3`, headers: { 'X-Key': '...' } })
+addon.stream(({ id }) => ({
+  url: `https://music.example.com/${encodeURIComponent(id)}.mp3`,
+  headers: { 'X-Key': '...' },
+}))
 ```
 
 - With `file` the kit sends a file from this computer, and any part of it the app asks for.
@@ -106,7 +111,7 @@ A `logo` beside the `name` is the picture on the addon's card: a square PNG, JPE
 file, or an address with `https://`.
 
 ```js
-logo: new URL('./logo.svg', import.meta.url)
+const addon = createAddon({ name: 'Kitchen radio', logo: new URL('./logo.svg', import.meta.url) })
 ```
 
 ### Keys

@@ -21,7 +21,7 @@ The last line gets the [kit](../sdk), which talks to the player for you.
 Make a file named `index.mjs` in that folder:
 
 ```js
-import { serve } from 'last-music-addon'
+import { createAddon, serve } from 'last-music-addon'
 
 const STATIONS = [
   {
@@ -38,15 +38,17 @@ const STATIONS = [
   },
 ]
 
-serve({
-  name: 'My radio',
-  stations: () => STATIONS,
-  stream: ({ id }) => STATIONS.find((station) => station.id === id),
-})
+const addon = createAddon({ name: 'My radio' })
+
+addon.stations(() => STATIONS)
+addon.stream(({ id }) => STATIONS.find((station) => station.id === id))
+
+serve(addon)
 ```
 
-- `stations` answers with the list. Each station needs an `id` of your choice and a `name`.
-- `stream` answers with the address of the sound for one `id`. The kit fetches the sound from there and
+- `createAddon` starts an addon with its name. Below it, you add one function for each thing it offers.
+- `addon.stations` answers with the list. Each station needs an `id` of your choice and a `name`.
+- `addon.stream` answers with the address of the sound for one `id`. The kit fetches the sound from there and
   passes it on. When there is no such station, `find` gives nothing, and the player is told so.
 
 The two stations are from France and Norway, at the broadcasters' own addresses. Put your own in their
@@ -77,10 +79,10 @@ it again.
 
 ## 5. Find stations by name
 
-The player's search sends what somebody typed as `q`. Change `stations` so that it answers it:
+The player's search sends what somebody typed as `q`. Change the line with `addon.stations` so that it answers it:
 
 ```js
-  stations: ({ q }) => STATIONS.filter((station) => matches(station.name, q)),
+addon.stations(({ q }) => STATIONS.filter((station) => matches(station.name, q)))
 ```
 
 and add this at the end of the file:
@@ -110,17 +112,16 @@ browser.
 A whole lyrics addon, for one song:
 
 ```js
-import { serve } from 'last-music-addon'
+import { createAddon, serve } from 'last-music-addon'
 
 const LYRICS = { 'example song': 'First line\nSecond line' }
 
-const addon = {
-  name: 'My lyrics',
-  lyrics: ({ title }) => {
-    const text = LYRICS[title.toLowerCase()]
-    return text ? { text, source: 'My lyrics' } : undefined
-  },
-}
+const addon = createAddon({ name: 'My lyrics' })
+
+addon.lyrics(({ title }) => {
+  const text = LYRICS[title.toLowerCase()]
+  return text ? { text, source: 'My lyrics' } : undefined
+})
 
 serve(addon, { port: 26901 })
 ```

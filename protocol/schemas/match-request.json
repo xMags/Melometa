@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Match request",
+  "description": "A song that came from somewhere else, sent to POST /v1/match.",
+  "type": "object",
+  "required": ["title"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "artists": { "$ref": "items.json#/$defs/artistNames" },
+    "album": { "description": "The name of the album.", "type": "string" },
+    "durationMs": { "$ref": "items.json#/$defs/durationMs" },
+    "musicBrainzId": { "description": "The recording's id at MusicBrainz.", "type": "string" }
+  }
+}

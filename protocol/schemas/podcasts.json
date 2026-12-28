@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Podcasts",
+  "description": "Popular shows, the answer to GET /v1/podcasts.",
+  "type": "object",
+  "required": ["podcasts"],
+  "properties": {
+    "podcasts": { "type": "array", "items": { "$ref": "items.json#/$defs/podcast" } }
+  }
+}

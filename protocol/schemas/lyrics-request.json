@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lyrics request",
+  "description": "The song whose lyrics are wanted, sent to POST /v1/lyrics.",
+  "$ref": "match-request.json",
+  "properties": {
+    "songId": {
+      "description": "Sent when the song came from this addon.",
+      "$ref": "items.json#/$defs/id"
+    }
+  }
+}

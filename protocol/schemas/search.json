@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Search",
+  "description": "What was found, each list with the best first.",
+  "type": "object",
+  "required": ["songs"],
+  "properties": {
+    "top": {
+      "description": "The list whose first entry is the best match of all.",
+      "enum": ["songs", "artists", "albums", "playlists"]
+    },
+    "songs": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } },
+    "videos": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } },
+    "albums": { "type": "array", "items": { "$ref": "items.json#/$defs/album" } },
+    "artists": { "type": "array", "items": { "$ref": "items.json#/$defs/artist" } },
+    "playlists": { "type": "array", "items": { "$ref": "items.json#/$defs/playlist" } },
+    "podcasts": { "type": "array", "items": { "$ref": "items.json#/$defs/podcast" } }
+  }
+}

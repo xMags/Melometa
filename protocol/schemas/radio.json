@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radio",
+  "description": "Songs that go with what was asked for, the answer to POST /v1/radio.",
+  "type": "object",
+  "required": ["songs"],
+  "properties": {
+    "songs": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    { "id": "song-1", "title": "Example Song", "artist": "Example Artist", "durationMs": 213000 },
+    {
+      "id": "video-1",
+      "title": "Example Song (Official Video)",
+      "artist": "Example Artist",
+      "durationMs": 236000
+    }
+  ]
+}

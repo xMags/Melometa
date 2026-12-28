@@ -1,0 +1,22 @@
+{
+  "name": "Example addon",
+  "contract": 1,
+  "capabilities": [
+    "match",
+    "stream",
+    "prepare",
+    "download",
+    "skips",
+    "search",
+    "pages",
+    "podcasts",
+    "stations",
+    "home",
+    "moods",
+    "radio",
+    "import",
+    "lyrics"
+  ],
+  "needsKey": true,
+  "logo": "/logo.svg"
+}

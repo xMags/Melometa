@@ -1,0 +1,27 @@
+{
+  "id": "podcast-1",
+  "title": "Example Show",
+  "author": "Example Host",
+  "artworkUrl": "https://example.com/pictures/podcast-1.jpg",
+  "description": "Two people talk about examples.",
+  "episodes": [
+    {
+      "id": "episode-2",
+      "title": "The second one",
+      "podcast": "Example Show",
+      "podcastId": "podcast-1",
+      "publishedOn": "2026-05-11",
+      "durationMs": 3300000,
+      "artworkUrl": "https://example.com/pictures/podcast-1.jpg"
+    },
+    {
+      "id": "episode-1",
+      "title": "The first one",
+      "podcast": "Example Show",
+      "podcastId": "podcast-1",
+      "publishedOn": "2026-05-04",
+      "durationMs": 3600000,
+      "artworkUrl": "https://example.com/pictures/podcast-1.jpg"
+    }
+  ]
+}

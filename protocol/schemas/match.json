@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Match",
+  "description": "What could be the song that was asked for, the most likely first.",
+  "type": "object",
+  "required": ["candidates"],
+  "properties": {
+    "candidates": {
+      "description": "Empty when the addon doesn't have the song. The app reads the first 10.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "$ref": "items.json#/$defs/id" },
+          "title": { "type": "string", "minLength": 1 },
+          "artist": { "description": "The main artist.", "type": "string" },
+          "durationMs": { "$ref": "items.json#/$defs/durationMs" }
+        }
+      }
+    }
+  }
+}

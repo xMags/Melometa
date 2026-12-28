@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lyrics",
+  "description": "The words of a song, the answer to POST /v1/lyrics.",
+  "type": "object",
+  "required": ["text"],
+  "properties": {
+    "text": { "description": "The lines, each on its own.", "type": "string", "minLength": 1 },
+    "source": { "description": "Shown below the text.", "type": "string" }
+  }
+}

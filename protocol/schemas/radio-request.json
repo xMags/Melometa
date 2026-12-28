@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radio request",
+  "description": "What the songs should go with, sent to POST /v1/radio.",
+  "type": "object",
+  "anyOf": [
+    { "required": ["songId"] },
+    { "required": ["artistId"] },
+    { "required": ["albumId"] },
+    { "required": ["playlistId"] },
+    { "required": ["title"] }
+  ],
+  "properties": {
+    "songId": { "$ref": "items.json#/$defs/id" },
+    "artistId": { "$ref": "items.json#/$defs/id" },
+    "albumId": { "$ref": "items.json#/$defs/id" },
+    "playlistId": { "$ref": "items.json#/$defs/id" },
+    "title": { "type": "string", "minLength": 1 },
+    "artists": { "$ref": "items.json#/$defs/artistNames" },
+    "album": { "description": "The name of the album.", "type": "string" },
+    "durationMs": { "$ref": "items.json#/$defs/durationMs" },
+    "musicBrainzId": { "description": "The recording's id at MusicBrainz.", "type": "string" }
+  }
+}

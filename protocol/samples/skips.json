@@ -1,0 +1,3 @@
+{
+  "skips": [{ "startMs": 0, "endMs": 21800 }, { "startMs": 229500, "endMs": 236000 }]
+}

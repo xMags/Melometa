@@ -1,0 +1,69 @@
+{
+  "top": "songs",
+  "songs": [
+    {
+      "id": "song-1",
+      "title": "Example Song",
+      "artists": ["Example Artist", "Second Artist"],
+      "artistId": "artist-1",
+      "album": "Example Album",
+      "albumId": "album-1",
+      "durationMs": 213000,
+      "artworkUrl": "https://example.com/pictures/album-1.jpg"
+    },
+    {
+      "id": "song-2",
+      "title": "Another Example",
+      "artists": ["Example Artist"],
+      "artistId": "artist-1",
+      "album": "Example Album",
+      "albumId": "album-1",
+      "durationMs": 187000,
+      "artworkUrl": "https://example.com/pictures/album-1.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "id": "video-1",
+      "title": "Example Song (Official Video)",
+      "artists": ["Example Artist"],
+      "artistId": "artist-1",
+      "durationMs": 236000,
+      "artworkUrl": "https://example.com/pictures/video-1.jpg"
+    }
+  ],
+  "albums": [
+    {
+      "id": "album-1",
+      "title": "Example Album",
+      "artists": ["Example Artist"],
+      "kind": "album",
+      "year": 2024,
+      "artworkUrl": "https://example.com/pictures/album-1.jpg"
+    }
+  ],
+  "artists": [
+    {
+      "id": "artist-1",
+      "name": "Example Artist",
+      "artworkUrl": "https://example.com/pictures/artist-1.jpg"
+    }
+  ],
+  "playlists": [
+    {
+      "id": "playlist-1",
+      "title": "Example Hits",
+      "owner": "Example Radio",
+      "songCount": 3,
+      "artworkUrl": "https://example.com/pictures/playlist-1.jpg"
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "podcast-1",
+      "title": "Example Show",
+      "author": "Example Host",
+      "artworkUrl": "https://example.com/pictures/podcast-1.jpg"
+    }
+  ]
+}

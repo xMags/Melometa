@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Podcast page",
+  "description": "A show with its episodes, the newest first, the answer to GET /v1/podcasts/{id}.",
+  "$ref": "items.json#/$defs/podcast",
+  "required": ["episodes"],
+  "properties": {
+    "description": { "description": "What it is about.", "type": "string" },
+    "episodes": { "type": "array", "items": { "$ref": "items.json#/$defs/episode" } }
+  }
+}

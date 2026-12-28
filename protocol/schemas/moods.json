@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moods",
+  "description": "Tiles that lead to playlists, the answer to GET /v1/moods.",
+  "type": "object",
+  "anyOf": [
+    { "required": ["moods"] },
+    { "required": ["genres"] },
+    { "required": ["decades"] }
+  ],
+  "properties": {
+    "moods": { "type": "array", "items": { "$ref": "items.json#/$defs/tile" } },
+    "genres": { "type": "array", "items": { "$ref": "items.json#/$defs/tile" } },
+    "decades": { "type": "array", "items": { "$ref": "items.json#/$defs/tile" } }
+  }
+}

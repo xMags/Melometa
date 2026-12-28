@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Playlist page",
+  "description": "A playlist with its songs in order, for GET /v1/playlists/{id} and POST /v1/import.",
+  "$ref": "items.json#/$defs/playlist",
+  "required": ["songs"],
+  "properties": {
+    "description": { "description": "A few sentences about it.", "type": "string" },
+    "songs": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } }
+  }
+}

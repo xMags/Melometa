@@ -1,0 +1,20 @@
+{
+  "stations": [
+    {
+      "id": "station-1",
+      "name": "Example FM",
+      "country": "IN",
+      "languages": ["tamil"],
+      "tags": ["pop", "film music"],
+      "artworkUrl": "https://example.com/pictures/station-1.jpg"
+    },
+    {
+      "id": "station-2",
+      "name": "Example Jazz",
+      "country": "US",
+      "languages": ["english"],
+      "tags": ["jazz"],
+      "artworkUrl": "https://example.com/pictures/station-2.jpg"
+    }
+  ]
+}

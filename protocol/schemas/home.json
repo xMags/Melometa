@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Home",
+  "description": "Rows for the app's Home, the answer to GET /v1/home.",
+  "type": "object",
+  "required": ["rows"],
+  "properties": {
+    "rows": {
+      "type": "array",
+      "items": {
+        "description": "A row holds exactly one list.",
+        "type": "object",
+        "required": ["id", "title"],
+        "oneOf": [
+          { "required": ["songs"] },
+          { "required": ["albums"] },
+          { "required": ["artists"] },
+          { "required": ["playlists"] },
+          { "required": ["countries"] }
+        ],
+        "properties": {
+          "id": {
+            "description": "Stays the same from one answer to the next.",
+            "$ref": "items.json#/$defs/id"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "category": {
+            "description": "What the row is. A row without one is the addon's own.",
+            "enum": [
+              "new-songs",
+              "new-releases",
+              "biggest-hits",
+              "popular-artists",
+              "top-songs",
+              "popular-albums",
+              "genre-charts",
+              "countries"
+            ]
+          },
+          "country": {
+            "description": "Whose list it is. Left out when it is the whole world's.",
+            "$ref": "items.json#/$defs/country"
+          },
+          "songs": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } },
+          "albums": { "type": "array", "items": { "$ref": "items.json#/$defs/album" } },
+          "artists": { "type": "array", "items": { "$ref": "items.json#/$defs/artist" } },
+          "playlists": { "type": "array", "items": { "$ref": "items.json#/$defs/playlist" } },
+          "countries": {
+            "description": "Countries with lists of their own.",
+            "type": "array",
+            "items": { "$ref": "items.json#/$defs/country" }
+          }
+        }
+      }
+    }
+  }
+}

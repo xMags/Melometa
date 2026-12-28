@@ -1,0 +1,7 @@
+{
+  "songId": "song-1",
+  "title": "Example Song",
+  "artists": ["Example Artist", "Second Artist"],
+  "album": "Example Album",
+  "durationMs": 213000
+}

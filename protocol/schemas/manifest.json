@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifest",
+  "description": "What the addon is and what it can do, the answer to GET /manifest.",
+  "type": "object",
+  "required": ["name", "contract", "capabilities"],
+  "properties": {
+    "name": {
+      "description": "Shown on the addon's card.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "contract": { "description": "The version of the protocol.", "const": 1 },
+    "capabilities": {
+      "description": "The names of what the addon can do. The app ignores names it doesn't know.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "needsKey": { "description": "False when the addon works without a key.", "type": "boolean" },
+    "logo": {
+      "description": "A path that is added to the addon's address, or a full https:// address.",
+      "type": "string",
+      "pattern": "^(/(?!/)|https://)",
+      "examples": ["/logo.svg"]
+    }
+  }
+}

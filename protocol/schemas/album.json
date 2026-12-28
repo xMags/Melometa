@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Album page",
+  "description": "An album with its songs in order, the answer to GET /v1/albums/{id}.",
+  "$ref": "items.json#/$defs/album",
+  "required": ["songs"],
+  "properties": {
+    "description": { "description": "A few sentences about it.", "type": "string" },
+    "songs": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } }
+  }
+}

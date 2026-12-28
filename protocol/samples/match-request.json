@@ -1,0 +1,7 @@
+{
+  "title": "Example Song",
+  "artists": ["Example Artist", "Second Artist"],
+  "album": "Example Album",
+  "durationMs": 213000,
+  "musicBrainzId": "b1a9c0e9-d987-4042-ae91-78d6a3267d69"
+}

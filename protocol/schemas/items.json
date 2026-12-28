@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Songs, albums and the rest",
+  "description": "The entries that the lists of all answers are made of.",
+  "$defs": {
+    "id": {
+      "description": "Means something only to this addon, and keeps working because the app stores it.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "artworkUrl": {
+      "description": "A picture on the addon's own host or at an https:// address. It opens without the key.",
+      "type": "string",
+      "format": "uri"
+    },
+    "artistNames": {
+      "description": "The main artist first.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "country": {
+      "description": "The two letters of a country.",
+      "type": "string",
+      "pattern": "^[A-Za-z]{2}$",
+      "examples": ["IN"]
+    },
+    "durationMs": {
+      "description": "The length in milliseconds.",
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "song": {
+      "title": "Song",
+      "description": "A song or a video.",
+      "type": "object",
+      "required": ["id", "title", "artists"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "artists": { "$ref": "#/$defs/artistNames" },
+        "artistId": { "description": "The id of the first artist.", "$ref": "#/$defs/id" },
+        "album": { "description": "The name of the album.", "type": "string" },
+        "albumId": { "$ref": "#/$defs/id" },
+        "durationMs": { "$ref": "#/$defs/durationMs" },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "album": {
+      "title": "Album",
+      "description": "An album, a single or an EP.",
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "artists": { "$ref": "#/$defs/artistNames" },
+        "kind": { "enum": ["album", "single", "ep"] },
+        "year": {
+          "description": "The year it came out.",
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 9999
+        },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "artist": {
+      "title": "Artist",
+      "description": "Somebody who makes music, or a band.",
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "playlist": {
+      "title": "Playlist",
+      "description": "A playlist, without its songs.",
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "owner": { "description": "The name of whoever made it.", "type": "string" },
+        "songCount": { "type": "integer", "minimum": 0 },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "podcast": {
+      "title": "Podcast",
+      "description": "A show, without its episodes.",
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "author": { "type": "string" },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "episode": {
+      "title": "Episode",
+      "description": "One episode of a podcast.",
+      "type": "object",
+      "required": ["id", "title", "podcast"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "podcast": { "description": "The title of the show.", "type": "string", "minLength": 1 },
+        "podcastId": { "$ref": "#/$defs/id" },
+        "publishedOn": {
+          "description": "The day it came out.",
+          "type": "string",
+          "format": "date"
+        },
+        "durationMs": { "$ref": "#/$defs/durationMs" },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "station": {
+      "title": "Station",
+      "description": "A live radio station.",
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "country": { "$ref": "#/$defs/country" },
+        "languages": {
+          "description": "What is spoken and sung, in English. The app reads the first 3.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tags": {
+          "description": "What the station plays, in English. The app reads the first 12.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "artworkUrl": { "$ref": "#/$defs/artworkUrl" }
+      }
+    },
+    "tile": {
+      "title": "Tile",
+      "description": "A mood, genre or decade that leads to playlists.",
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string", "minLength": 1 },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "examples": ["#a4c5ff"] }
+      }
+    }
+  }
+}

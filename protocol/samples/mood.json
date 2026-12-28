@@ -1,0 +1,24 @@
+{
+  "title": "Chill",
+  "rows": [
+    {
+      "title": "Featured",
+      "playlists": [
+        {
+          "id": "playlist-1",
+          "title": "Example Hits",
+          "owner": "Example Radio",
+          "songCount": 3,
+          "artworkUrl": "https://example.com/pictures/playlist-1.jpg"
+        },
+        {
+          "id": "playlist-2",
+          "title": "Pop",
+          "owner": "Example Radio",
+          "songCount": 2,
+          "artworkUrl": "https://example.com/pictures/playlist-2.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mood page",
+  "description": "What is behind a tile, the answer to GET /v1/moods/{id}.",
+  "type": "object",
+  "required": ["title", "rows"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "playlists"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "playlists": { "type": "array", "items": { "$ref": "items.json#/$defs/playlist" } }
+        }
+      }
+    }
+  }
+}

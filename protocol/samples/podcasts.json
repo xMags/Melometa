@@ -1,0 +1,10 @@
+{
+  "podcasts": [
+    {
+      "id": "podcast-1",
+      "title": "Example Show",
+      "author": "Example Host",
+      "artworkUrl": "https://example.com/pictures/podcast-1.jpg"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "moods": [
+    { "id": "chill", "title": "Chill", "color": "#a4c5ff" },
+    { "id": "focus", "title": "Focus", "color": "#ffd58a" }
+  ],
+  "genres": [{ "id": "pop", "title": "Pop", "color": "#ff9fb2" }],
+  "decades": [{ "id": "1990s", "title": "1990s", "color": "#b7e4c7" }]
+}

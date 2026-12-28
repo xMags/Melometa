@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artist page",
+  "description": "An artist with their music, the answer to GET /v1/artists/{id}.",
+  "$ref": "items.json#/$defs/artist",
+  "properties": {
+    "description": { "description": "A few sentences about them.", "type": "string" },
+    "songs": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } },
+    "albums": { "type": "array", "items": { "$ref": "items.json#/$defs/album" } },
+    "singles": { "type": "array", "items": { "$ref": "items.json#/$defs/album" } },
+    "videos": { "type": "array", "items": { "$ref": "items.json#/$defs/song" } },
+    "playlists": { "type": "array", "items": { "$ref": "items.json#/$defs/playlist" } },
+    "similarArtists": { "type": "array", "items": { "$ref": "items.json#/$defs/artist" } }
+  }
+}

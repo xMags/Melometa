@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="" width="72" height="72">
+
 # Live radio
 
 An addon that puts stations of your choice on the **Live radio** page. It works without a key.

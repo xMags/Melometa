@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="" width="72" height="72">
+
 # Your music folder
 
 An addon that plays the songs in a folder on your computer. They show up in a search, have artist

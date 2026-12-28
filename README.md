@@ -1,4 +1,6 @@
 <div align="center">
+  <img src="docs/images/logo.svg" alt="" width="112" height="112">
+
   <h1>Last Music Addons</h1>
 
   <p>
@@ -22,10 +24,22 @@
 
 Both are built into the player, so there is nothing to install. You can switch them off on its **Addons** page.
 
-| Addon | What it brings |
-| --- | --- |
-| [**Melometa**](melometa) | Search, artist and album pages, lyrics, and a Home for your country. It finds music, but plays none |
-| **Radiometa** | Live radio from around the world, with a dial for each country. [Its code](https://github.com/xMags/Last-Music-Player/tree/main/src/core/radiometa) is part of the player |
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <br>
+      <a href="melometa"><img src="melometa/docs/images/logo.svg" alt="" width="80" height="80"><br><strong>Melometa</strong></a>
+      <p>Search, artist and album pages, lyrics, and a Home for your country. It finds music, but plays none.</p>
+      <br>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <br>
+      <a href="https://github.com/xMags/Last-Music-Player/tree/main/src/core/radiometa"><img src="docs/images/radiometa.svg" alt="" width="80" height="80"><br><strong>Radiometa</strong></a>
+      <p>Live radio from around the world, with a dial for each country. Its code is part of the player.</p>
+      <br>
+    </td>
+  </tr>
+</table>
 
 ## Build your own
 
